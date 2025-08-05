@@ -67,16 +67,20 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    service: Service;
     users: User;
     media: Media;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
+    service: ServiceSelect<false> | ServiceSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -84,14 +88,40 @@ export interface Config {
   db: {
     defaultIDType: string;
   };
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    AboutPage: AboutPage;
+    ServicePage: ServicePage;
+    faq: Faq;
+    contact: Contact;
+    header: Header;
+    footer: Footer;
+    social: Social;
+    Ga4: Ga4;
+    Gtag: Gtag;
+  };
+  globalsSelect: {
+    AboutPage: AboutPageSelect<false> | AboutPageSelect<true>;
+    ServicePage: ServicePageSelect<false> | ServicePageSelect<true>;
+    faq: FaqSelect<false> | FaqSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+    social: SocialSelect<false> | SocialSelect<true>;
+    Ga4: Ga4Select<false> | Ga4Select<true>;
+    Gtag: GtagSelect<false> | GtagSelect<true>;
+  };
   locale: null;
   user: User & {
     collection: 'users';
   };
   jobs: {
-    tasks: unknown;
+    tasks: {
+      schedulePublish: TaskSchedulePublish;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -112,6 +142,159 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service".
+ */
+export interface Service {
+  id: string;
+  title: string;
+  subtitle: string;
+  number: string;
+  detail: string;
+  serviceTagline: string;
+  caption: string;
+  /**
+   * Media
+   */
+  mediaList: {
+    media: string | Media;
+    isMain?: boolean | null;
+    id?: string | null;
+  }[];
+  header: string;
+  description: string;
+  KeyHighlights: {
+    title: string;
+    detail: string;
+    id?: string | null;
+  }[];
+  IdealFor: {
+    title: string;
+    id?: string | null;
+  }[];
+  Button: {
+    next: string;
+    back: string;
+  };
+  layout: (
+    | {
+        header?: string | null;
+        detail?: string | null;
+        media?: (string | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'Service1Card';
+      }
+    | {
+        header?: string | null;
+        detail?: string | null;
+        media1?: (string | null) | Media;
+        media2?: (string | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'Service2Card';
+      }
+    | {
+        content?:
+          | {
+              header?: string | null;
+              detail?: string | null;
+              media?: (string | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'Service3Card';
+      }
+    | {
+        header?: string | null;
+        detail?: string | null;
+        media1?: (string | null) | Media;
+        media2?: (string | null) | Media;
+        media3?: (string | null) | Media;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'Service2Card3Img';
+      }
+    | {
+        between: string;
+        right?: {
+          header?: string | null;
+          detail?: string | null;
+          media?: (string | null) | Media;
+        };
+        left?: {
+          header?: string | null;
+          detail?: string | null;
+          media?: (string | null) | Media;
+        };
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'ShopeeVideo';
+      }
+  )[];
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  publishedAt?: string | null;
+  slugtext: string;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  alt?: string | null;
+  caption?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  r2Key?: string | null;
+  /**
+   * Video duration in seconds
+   */
+  duration?: number | null;
+  originalMimeType?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -139,22 +322,95 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "payload-jobs".
  */
-export interface Media {
+export interface PayloadJob {
   id: string;
-  alt: string;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'schedulePublish';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'schedulePublish') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
   updatedAt: string;
   createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -164,12 +420,20 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: 'service';
+        value: string | Service;
+      } | null)
+    | ({
         relationTo: 'users';
         value: string | User;
       } | null)
     | ({
         relationTo: 'media';
         value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'payload-jobs';
+        value: string | PayloadJob;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -215,6 +479,130 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "service_select".
+ */
+export interface ServiceSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  number?: T;
+  detail?: T;
+  serviceTagline?: T;
+  caption?: T;
+  mediaList?:
+    | T
+    | {
+        media?: T;
+        isMain?: T;
+        id?: T;
+      };
+  header?: T;
+  description?: T;
+  KeyHighlights?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        id?: T;
+      };
+  IdealFor?:
+    | T
+    | {
+        title?: T;
+        id?: T;
+      };
+  Button?:
+    | T
+    | {
+        next?: T;
+        back?: T;
+      };
+  layout?:
+    | T
+    | {
+        Service1Card?:
+          | T
+          | {
+              header?: T;
+              detail?: T;
+              media?: T;
+              id?: T;
+              blockName?: T;
+            };
+        Service2Card?:
+          | T
+          | {
+              header?: T;
+              detail?: T;
+              media1?: T;
+              media2?: T;
+              id?: T;
+              blockName?: T;
+            };
+        Service3Card?:
+          | T
+          | {
+              content?:
+                | T
+                | {
+                    header?: T;
+                    detail?: T;
+                    media?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        Service2Card3Img?:
+          | T
+          | {
+              header?: T;
+              detail?: T;
+              media1?: T;
+              media2?: T;
+              media3?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ShopeeVideo?:
+          | T
+          | {
+              between?: T;
+              right?:
+                | T
+                | {
+                    header?: T;
+                    detail?: T;
+                    media?: T;
+                  };
+              left?:
+                | T
+                | {
+                    header?: T;
+                    detail?: T;
+                    media?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  publishedAt?: T;
+  slugtext?: T;
+  slug?: T;
+  slugLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -241,6 +629,10 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  caption?: T;
+  r2Key?: T;
+  duration?: T;
+  originalMimeType?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -252,6 +644,37 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -284,6 +707,503 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutPage".
+ */
+export interface AboutPage {
+  id: string;
+  HeaderTop: string;
+  HeaderBottom: string;
+  HeaderHighlight: string;
+  AboutHeader: string;
+  AboutDetail: string;
+  AboutImag?: (string | null) | Media;
+  MissionHeader: string;
+  MissionDetail: string;
+  OrganizationHeader: string;
+  OrganizationDetail: string;
+  listOrganization?:
+    | {
+        name: string;
+        role: string;
+        image?: (string | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  BackgroundHeader: string;
+  BackgroundDetail: string;
+  BackgroundImag?: (string | null) | Media;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicePage".
+ */
+export interface ServicePage {
+  id: string;
+  HeaderTop: string;
+  HeaderBottom: string;
+  HeaderHighlight: string;
+  Detail: string;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq".
+ */
+export interface Faq {
+  id: string;
+  HeaderTop: string;
+  HeaderBottom: string;
+  HeaderHighlight: string;
+  Detail: string;
+  listHighlight: {
+    title: string;
+    detail: string;
+    id?: string | null;
+  }[];
+  listFaq: {
+    title: string;
+    detail: string;
+    id?: string | null;
+  }[];
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact".
+ */
+export interface Contact {
+  id: string;
+  HeaderTop: string;
+  HeaderBottom: string;
+  Detail: string;
+  imageForm?: (string | null) | Media;
+  headerForm: string;
+  detailForm: string;
+  headerContact: string;
+  caption: string;
+  map: string;
+  location: string;
+  ListContact?:
+    | {
+        label: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  ListEmail?:
+    | {
+        label: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: string;
+  logo?: (string | null) | Media;
+  Button: {
+    title: string;
+    url: string;
+  };
+  navItems?:
+    | {
+        label: string;
+        url: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: string;
+  caption: string;
+  location: string;
+  QuickItems?:
+    | {
+        label: string;
+        url: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  ListContact?:
+    | {
+        label: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  ListEmail?:
+    | {
+        label: string;
+        status?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  Prefix: string;
+  ListText?:
+    | {
+        label: string;
+        color: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social".
+ */
+export interface Social {
+  id: string;
+  instagramCheckbox?: boolean | null;
+  instagram?: string | null;
+  lineCheckbox?: boolean | null;
+  line?: string | null;
+  facebookCheckbox?: boolean | null;
+  facebook?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Ga4".
+ */
+export interface Ga4 {
+  id: string;
+  tag: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Gtag".
+ */
+export interface Gtag {
+  id: string;
+  tag: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutPage_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  HeaderTop?: T;
+  HeaderBottom?: T;
+  HeaderHighlight?: T;
+  AboutHeader?: T;
+  AboutDetail?: T;
+  AboutImag?: T;
+  MissionHeader?: T;
+  MissionDetail?: T;
+  OrganizationHeader?: T;
+  OrganizationDetail?: T;
+  listOrganization?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        image?: T;
+        id?: T;
+      };
+  BackgroundHeader?: T;
+  BackgroundDetail?: T;
+  BackgroundImag?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicePage_select".
+ */
+export interface ServicePageSelect<T extends boolean = true> {
+  HeaderTop?: T;
+  HeaderBottom?: T;
+  HeaderHighlight?: T;
+  Detail?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq_select".
+ */
+export interface FaqSelect<T extends boolean = true> {
+  HeaderTop?: T;
+  HeaderBottom?: T;
+  HeaderHighlight?: T;
+  Detail?: T;
+  listHighlight?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        id?: T;
+      };
+  listFaq?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        id?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact_select".
+ */
+export interface ContactSelect<T extends boolean = true> {
+  HeaderTop?: T;
+  HeaderBottom?: T;
+  Detail?: T;
+  imageForm?: T;
+  headerForm?: T;
+  detailForm?: T;
+  headerContact?: T;
+  caption?: T;
+  map?: T;
+  location?: T;
+  ListContact?:
+    | T
+    | {
+        label?: T;
+        status?: T;
+        id?: T;
+      };
+  ListEmail?:
+    | T
+    | {
+        label?: T;
+        status?: T;
+        id?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  logo?: T;
+  Button?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  navItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        status?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  caption?: T;
+  location?: T;
+  QuickItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        status?: T;
+        id?: T;
+      };
+  ListContact?:
+    | T
+    | {
+        label?: T;
+        status?: T;
+        id?: T;
+      };
+  ListEmail?:
+    | T
+    | {
+        label?: T;
+        status?: T;
+        id?: T;
+      };
+  Prefix?: T;
+  ListText?:
+    | T
+    | {
+        label?: T;
+        color?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social_select".
+ */
+export interface SocialSelect<T extends boolean = true> {
+  instagramCheckbox?: T;
+  instagram?: T;
+  lineCheckbox?: T;
+  line?: T;
+  facebookCheckbox?: T;
+  facebook?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Ga4_select".
+ */
+export interface Ga4Select<T extends boolean = true> {
+  tag?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Gtag_select".
+ */
+export interface GtagSelect<T extends boolean = true> {
+  tag?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSchedulePublish".
+ */
+export interface TaskSchedulePublish {
+  input: {
+    type?: ('publish' | 'unpublish') | null;
+    locale?: string | null;
+    doc?: {
+      relationTo: 'service';
+      value: string | Service;
+    } | null;
+    global?: string | null;
+    user?: (string | null) | User;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
