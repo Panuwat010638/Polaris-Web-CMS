@@ -5,10 +5,10 @@ import Link from 'next/link'
 export default function ServiceSlugPageSec01({ data, service }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[44px] lg:pb-[100px] pt-[128px] lg:pt-[250px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[44px] lg:pb-[100px] pt-[128px] lg:pt-[250px]">
         <div className="flex flex-col w-full h-full justify-center items-center gap-4">
           {/* Content */}
-          <div className="flex flex-col w-full sm:w-[592px] lg:w-full justify-center gap-8">
+          <div className="flex flex-col w-full sm:w-[592px] lg:w-full justify-center gap-8 border-b-[1px] border-black lg:border-none pb-4 lg:pb-0">
             {/* Bredcum */}
             <div className="flex items-center w-full gap-4">
               <div className="flex items-center gap-1">
@@ -79,7 +79,7 @@ export default function ServiceSlugPageSec01({ data, service }) {
             </p>
           </div>
           {/* Arrow */}
-          <div className="hidden lg:flex justify-end items-center w-full">
+          <div className="hidden lg:flex justify-end items-center w-full pb-4 border-b-[1px] border-black">
             <svg
               width="115"
               height="71"

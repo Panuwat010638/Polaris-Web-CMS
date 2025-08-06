@@ -8,7 +8,7 @@ export default function FaqPageContent({ data }) {
   }
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[44px] lg:pb-[100px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[44px] lg:pb-[100px]">
         <div className="flex flex-col justify-center items-center w-full">
           {/* Content */}
           <div className="grid grid-cols-1 lg:grid-cols-2 w-full sm:w-[592px] lg:w-full h-full gap-10 lg:gap-14 xl:gap-20">

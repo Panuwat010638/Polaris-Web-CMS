@@ -3,7 +3,7 @@ import RotatingText from '../ShareComponent/RotatingText'
 export default function FooterTextSlide({ data }) {
   return (
     <section className="bg-black">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 py-6">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 py-6">
         <div className="flex flex-col justify-center items-center w-full">
             {/* Content */}
           <div className="flex justify-center items-center w-full gap-5 ss:gap-6">

@@ -1,7 +1,7 @@
 export default function AboutPageSec01({ data }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[44px] lg:pb-[100px] pt-[128px] lg:pt-[250px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[44px] lg:pb-[100px] pt-[128px] lg:pt-[250px]">
         <div className="flex flex-col w-full h-full justify-center items-center">
           {/* Content */}
           <div className="flex flex-col w-full sm:w-[592px] lg:w-full justify-center items-center gap-9 lg:gap-12">

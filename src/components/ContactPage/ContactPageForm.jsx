@@ -84,7 +84,7 @@ export default function ContactPageForm({ data }) {
   }
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[64px] sm:pb-[84px] lg:pb-[120px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[64px] sm:pb-[84px] lg:pb-[120px]">
         <div className="flex flex-col justify-center items-center w-full h-full gap-9 lg:gap-12">
           {/* Image */}
           <div className="flex lg:hidden justify-center items-center w-full sm:w-[535px]">

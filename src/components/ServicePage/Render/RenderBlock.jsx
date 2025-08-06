@@ -19,7 +19,7 @@ export default function RenderBlock({blocks}) {
 
     if (hasBlocks) {
         return (
-          <Fragment>
+          <div className='flex flex-col w-full h-full'>
             {blocks?.map((block, index) => {
       
     
@@ -29,14 +29,14 @@ export default function RenderBlock({blocks}) {
                 if (Block) {
                   return (
          
-                      <Block key={index} {...block} disableInnerContainer/>
+                      <Block key={index} {...block} />
                  
                   )
                 }
               }
               return null
             })}
-          </Fragment>
+          </div>
         )
       }
     

@@ -80,7 +80,33 @@ export const Service: CollectionConfig<'service'> = {
       label: 'Caption',
       required: true,
     },
+    {
+      name: 'mainDetail',
+      type: 'group',
+      label: 'Intro Content',
+      required: true,
+      fields: [
+        {
+          name: 'title',
+          type: 'textarea',
+          required: true,
+          label: 'Title',
+        },
 
+        {
+          name: 'detail',
+          type: 'textarea',
+          required: true,
+          label: 'detail',
+        },
+        {
+          name: 'mainMedia',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+        },
+      ],
+    },
     {
       type: 'tabs',
       tabs: [
@@ -101,17 +127,10 @@ export const Service: CollectionConfig<'service'> = {
                   relationTo: 'media',
                   required: true,
                 },
-
-                {
-                  name: 'isMain',
-                  type: 'checkbox',
-                  label: 'Media In Single Page',
-                  defaultValue: false,
-                },
               ],
             },
           ],
-          label: 'Image',
+          label: 'Media Slide',
         },
         {
           fields: [
@@ -197,7 +216,7 @@ export const Service: CollectionConfig<'service'> = {
               },
             },
           ],
-          label: 'Content',
+          label: 'Layout',
         },
 
         {

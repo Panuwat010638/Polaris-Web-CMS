@@ -9,7 +9,7 @@ export default function Footer({ data, social }) {
 
   return (
     <footer className="bg-[#ECEEED] flex flex-col w-full h-full gap-10 lg:gap-[80px]">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pt-[64px] lg:pt-[100px] xl:pt-[136px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pt-[64px] lg:pt-[100px] xl:pt-[136px]">
         <div className="flex flex-col items-center justify-center w-full">
           {/* Content */}
           <div className="grid grid-cols-1 lg:grid-cols-2 w-full sm:w-[592px] lg:w-full gap-12 lg:gap-6">

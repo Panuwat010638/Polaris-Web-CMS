@@ -3,7 +3,7 @@ import Media from '../Media/Media'
 export default function AboutPageSec05({ data }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 py-[44px] sm:py-[80px] lg:py-[100px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 py-[44px] sm:py-[80px] lg:py-[100px]">
         <div className="flex flex-col w-full h-full justify-center items-center">
           {/* Content */}
           <div className="flex flex-col w-full sm:w-[592px] lg:w-full gap-8 sm:gap-12 lg:gap-[64px] xl:gap-[72px]">

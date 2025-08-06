@@ -3,7 +3,7 @@ import React from 'react'
 export default function AboutPageSec03({ data }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[44px] sm:pb-[80px] lg:pb-[100px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[44px] sm:pb-[80px] lg:pb-[100px]">
         <div className="flex flex-col w-full h-full justify-center items-center">
           {/* Content */}
           <div className="flex flex-col lg:flex-row justify-between w-full sm:w-[592px] lg:w-full p-8 sm:p-12 lg:p-[64px] gap-6 sm:gap-8 lg:gap-12 border-[2px] border-black">

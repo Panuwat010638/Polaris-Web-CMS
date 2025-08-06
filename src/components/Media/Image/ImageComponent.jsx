@@ -13,7 +13,7 @@ export default function ImageComponent({
     <Image
       quality={100}
       className={imageClassname}
-      classNames={{ wrapper: { heroUiClassname } }}
+      classNames={{ wrapper:  `${heroUiClassname }` }}
       radius="none"
       src={imageUrl ? imageUrl : data?.url}
       alt={data?.alt ? data?.alt : imageAlt}

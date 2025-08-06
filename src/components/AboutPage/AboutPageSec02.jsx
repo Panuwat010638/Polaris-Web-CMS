@@ -4,7 +4,7 @@ import { Image } from '@heroui/react'
 export default function AboutPageSec02({ data }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-10 pb-[44px] sm:pb-[80px] lg:pb-[120px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[44px] sm:pb-[80px] lg:pb-[120px]">
         <div className="flex flex-col w-full h-full justify-center items-center">
           {/* Content */}
           <div className="flex flex-col lg:flex-row justify-between items-center w-full sm:w-[592px] lg:w-full h-full gap-8 lg:gap-12">

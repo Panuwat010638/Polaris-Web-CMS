@@ -155,12 +155,16 @@ export interface Service {
   detail: string;
   serviceTagline: string;
   caption: string;
+  mainDetail: {
+    title: string;
+    detail: string;
+    mainMedia: string | Media;
+  };
   /**
    * Media
    */
   mediaList: {
     media: string | Media;
-    isMain?: boolean | null;
     id?: string | null;
   }[];
   header: string;
@@ -488,11 +492,17 @@ export interface ServiceSelect<T extends boolean = true> {
   detail?: T;
   serviceTagline?: T;
   caption?: T;
+  mainDetail?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        mainMedia?: T;
+      };
   mediaList?:
     | T
     | {
         media?: T;
-        isMain?: T;
         id?: T;
       };
   header?: T;

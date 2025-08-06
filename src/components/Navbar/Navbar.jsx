@@ -61,7 +61,7 @@ export default function Navbar({ data, social }) {
     <header
       className={` ${isScrolled ? 'bg-[#fcfcfc]/40 backdrop-blur-xl ' : 'lg:bg-transparent'} fixed  w-full top-0 z-[110] transition-all duration-500`}
     >
-      <div className="max-w-7xl mx-auto px-6 xl:px-10">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12">
         <div className="flex flex-col w-full h-full">
           {/* Desktop */}
 
