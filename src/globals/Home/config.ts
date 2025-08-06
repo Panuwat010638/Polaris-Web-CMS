@@ -25,31 +25,43 @@ export const HomePage: GlobalConfig = {
           label: 'Banner',
           fields: [
             {
-              name: 'HeaderBanner',
+              name: 'HeaderBannerTop',
               type: 'textarea',
-              localized: true,
 
-              label: 'Header',
+              label: 'Header Top',
+              required: true,
+            },
+            {
+              name: 'HeaderBannerBottom',
+              type: 'textarea',
+
+              label: 'Header Bottom',
               required: true,
             },
             {
               name: 'detailBanner',
               type: 'textarea',
-              localized: true,
 
               label: 'Detail',
               required: true,
             },
             {
-              name: 'ButtonBanner',
+              name: 'mediaBanner',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Media Banner (Video or Image)',
+              required: true,
+            },
+            {
+              name: 'ButtonBannerL',
               type: 'group',
-              label: 'Button Banner',
+              label: 'Button Left',
               fields: [
                 {
                   name: 'title',
                   type: 'text',
                   required: true,
-                  localized: true,
+
                   label: 'Button Title',
                 },
                 {
@@ -61,178 +73,15 @@ export const HomePage: GlobalConfig = {
               ],
             },
             {
-              name: 'banner',
-              type: 'array',
-              required: true,
-              label: 'Banner',
-              fields: [
-                {
-                  name: 'image',
-                  type: 'upload',
-                  relationTo: 'media',
-                  required: true,
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Logo Slide',
-          fields: [
-            {
-              name: 'LogoSlide',
-              type: 'array',
-              required: true,
-              label: 'Logo Partner Image',
-              fields: [
-                {
-                  name: 'image',
-                  type: 'upload',
-                  relationTo: 'media',
-                  required: true,
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Promotion',
-          fields: [
-            {
-              name: 'listPromotion',
-              type: 'array',
-              required: true,
-              label: 'Promotion Image',
-              fields: [
-                {
-                  name: 'image',
-                  type: 'upload',
-                  relationTo: 'media',
-                  required: true,
-                },
-              ],
-            },
-          ],
-        },
-        {
-          label: 'Category',
-          fields: [
-            {
-              name: 'listBackground',
-              type: 'array',
-              fields: [
-                {
-                  name: 'Header',
-                  type: 'textarea',
-                  localized: true,
-
-                  label: 'Header',
-                  required: true,
-                },
-                {
-                  name: 'detail',
-                  type: 'textarea',
-                  localized: true,
-
-                  label: 'Detail',
-                  required: true,
-                },
-
-                {
-                  name: 'Button',
-                  type: 'group',
-                  label: 'Button',
-                  fields: [
-                    {
-                      name: 'title',
-                      type: 'text',
-                      required: true,
-                      localized: true,
-                      label: 'Title',
-                    },
-                    {
-                      name: 'url',
-                      type: 'text',
-                      required: true,
-                      label: 'Url',
-                    },
-                  ],
-                },
-                {
-                  name: 'media',
-                  type: 'upload',
-                  relationTo: 'media',
-                  label: 'Media',
-                },
-                {
-                  name: 'list',
-                  type: 'array',
-                  fields: [
-                    {
-                      name: 'title',
-                      type: 'textarea',
-                      localized: true,
-                      admin: {
-                        width: '50%',
-                      },
-                      label: 'Title',
-                      required: true,
-                    },
-
-                    {
-                      name: 'svg',
-                      type: 'upload',
-                      relationTo: 'media',
-                      label: 'Icon',
-                    },
-                  ],
-                  maxRows: 3,
-                },
-              ],
-              maxRows: 3,
-            },
-          ],
-        },
-        {
-          label: 'Products',
-          fields: [
-            {
-              name: 'HeaderProduct',
+              name: 'ButtonBannerR',
               type: 'group',
-              label: 'Header Product',
-              fields: [
-                {
-                  name: 'header',
-                  type: 'textarea',
-                  required: true,
-                  localized: true,
-                  label: 'Header',
-                },
-                {
-                  name: 'subheader',
-                  type: 'textarea',
-                  required: true,
-                  localized: true,
-                  label: 'Sub Header',
-                },
-                {
-                  name: 'detail',
-                  type: 'textarea',
-                  required: true,
-                  localized: true,
-                  label: 'Detail',
-                },
-              ],
-            },
-            {
-              name: 'ButtonProduct',
-              type: 'group',
-              label: 'Button Product',
+              label: 'Button Right',
               fields: [
                 {
                   name: 'title',
                   type: 'text',
                   required: true,
+
                   label: 'Button Title',
                 },
                 {
@@ -246,26 +95,45 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
-          label: 'choose',
+          label: 'mainEntity',
           fields: [
             {
-              name: 'chooseHeader',
+              name: 'mainEntityHeader',
               type: 'textarea',
-              localized: true,
 
               label: 'Header',
               required: true,
             },
             {
-              name: 'listChoose',
+              name: 'mainEntityHeaderHightlight',
+              type: 'textarea',
+
+              label: 'Header Hightlight',
+              required: true,
+            },
+            {
+              name: 'mainEntityHeaderBack',
+              type: 'textarea',
+
+              label: 'Header Back',
+              required: true,
+            },
+            {
+              name: 'mainEntityImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Main Entity Image',
+              required: true,
+            },
+            {
+              name: 'mainEntityList',
               type: 'array',
               required: true,
-              label: 'List of Choose',
+              label: 'Main Entity List',
               fields: [
                 {
                   name: 'title',
                   type: 'textarea',
-                  localized: true,
 
                   label: 'Title',
                   required: true,
@@ -273,11 +141,236 @@ export const HomePage: GlobalConfig = {
                 {
                   name: 'detail',
                   type: 'textarea',
-                  localized: true,
 
                   label: 'Detail',
                   required: true,
                 },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Frontier',
+          fields: [
+            {
+              name: 'FrontierHeader',
+              type: 'textarea',
+
+              label: 'Header',
+              required: true,
+            },
+            {
+              name: 'FrontierDetail',
+              type: 'textarea',
+
+              label: 'Detail',
+              required: true,
+            },
+            {
+              name: 'FrontierList',
+              type: 'array',
+              required: true,
+              label: 'Promotion Image',
+              fields: [
+                {
+                  name: 'media',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Media',
+                  required: true,
+                },
+                {
+                  name: 'title',
+                  type: 'textarea',
+
+                  label: 'Title',
+                  required: true,
+                },
+                {
+                  name: 'detail',
+                  type: 'textarea',
+
+                  label: 'Detail',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Action',
+          fields: [
+            {
+              name: 'ActionHeader',
+              type: 'textarea',
+
+              label: 'Header',
+              required: true,
+            },
+            {
+              name: 'ActionHeaderHighlight',
+              type: 'textarea',
+
+              label: 'Header Highlight',
+              required: true,
+            },
+            {
+              name: 'ActionDetail',
+              type: 'textarea',
+
+              label: 'Detail',
+              required: true,
+            },
+            {
+              name: 'ActionButton',
+              type: 'group',
+              label: 'Action Button',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Title',
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Url',
+                },
+              ],
+            },
+            {
+              name: 'listBackground',
+              type: 'array',
+              fields: [
+                {
+                  name: 'Header',
+                  type: 'textarea',
+
+                  label: 'Header',
+                  required: true,
+                },
+
+                {
+                  name: 'media',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Media',
+                },
+              ],
+              maxRows: 6,
+            },
+          ],
+        },
+        {
+          label: 'Try',
+          fields: [
+            {
+              name: 'headerTry',
+              type: 'textarea',
+
+              label: 'Header',
+            },
+            {
+              name: 'detailTry',
+              type: 'textarea',
+
+              label: 'Detail',
+            },
+            {
+              name: 'textTry',
+              type: 'textarea',
+
+              label: 'Text',
+            },
+            {
+              name: 'ContentTryTop',
+              type: 'group',
+              label: 'Content Top',
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'media',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Media',
+                  required: true,
+                },
+              ],
+            },
+            {
+              name: 'ContentTryBottom',
+              type: 'group',
+              label: 'Content Bottom',
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'media',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Media',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Architectural',
+          fields: [
+            {
+              name: 'ArchitecturalHeader',
+              type: 'textarea',
+
+              label: 'Header',
+              required: true,
+            },
+             {
+              name: 'ButtonArchitectural',
+              type: 'group',
+              label: 'Button',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  required: true,
+
+                  label: 'Button Title',
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Url',
+                },
+              ],
+            },
+            {
+                  name: 'imageArchitectural',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image Left',
+                },
+            {
+              name: 'listArchitectural',
+              type: 'array',
+              required: true,
+              label: 'List of Architectural',
+              fields: [
+
 
                 {
                   name: 'image',
@@ -290,46 +383,33 @@ export const HomePage: GlobalConfig = {
           ],
         },
         {
-          label: 'FAQ',
+          label: 'ART',
           fields: [
             {
-              name: 'faqMedia',
-              type: 'upload',
-              relationTo: 'media',
-              label: 'Media',
-            },
-            {
-              name: 'faqHeader',
+              name: 'ARTHeader',
               type: 'textarea',
-              localized: true,
 
               label: 'Header',
               required: true,
             },
-
             {
-              name: 'listFaq',
-              type: 'array',
+              name: 'ARTHeaderHighlight',
+              type: 'textarea',
+
+              label: 'Header Highlight',
               required: true,
-              label: 'List of Faq',
-              fields: [
-                {
-                  name: 'title',
-                  type: 'textarea',
-                  localized: true,
-
-                  label: 'Title',
-                  required: true,
-                },
-                {
-                  name: 'detail',
-                  type: 'textarea',
-                  localized: true,
-
-                  label: 'Detail',
-                  required: true,
-                },
-              ],
+            },
+            {
+              name: 'ARTMedia1',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Media 1',
+            },
+            {
+              name: 'ARTMedia2',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Media 2',
             },
           ],
         },

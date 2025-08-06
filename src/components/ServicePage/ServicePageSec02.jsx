@@ -23,32 +23,66 @@ const StoryCard = ({ story }) => {
         mainClassname={
           'flex justify-center items-center absolute inset-0 w-full h-full overflow-hidden relative pointer-events-none'
         }
-        videoClassname={'flex justify-center items-center w-full h-full'}
+        videoClassname={'flex justify-center items-center w-full h-full object-cover'}
         imageClassname={'w-full h-full object-contain object-center'}
         heroUiClassname={'w-full h-full object-contain object-center'}
       />
     </motion.div>
   )
 }
-export default function ServicePageSec02({ services }) {
+
+// Separate Carousel Component
+const ServiceCarousel = ({ item, index }) => {
   const trackRef = useRef(null)
   const containerRef = useRef(null)
   const [dragConstraint, setDragConstraint] = useState(0)
+
   useEffect(() => {
     const calculateConstraints = () => {
       if (containerRef.current && trackRef.current) {
         const containerWidth = containerRef.current.offsetWidth
         const trackWidth = trackRef.current.scrollWidth
-        setDragConstraint(containerWidth - trackWidth)
+        const constraint = containerWidth - trackWidth
+        setDragConstraint(constraint < 0 ? constraint : 0)
       }
     }
+
     calculateConstraints()
     window.addEventListener('resize', calculateConstraints)
     return () => window.removeEventListener('resize', calculateConstraints)
-  }, [])
+  }, [item?.mediaList])
+
+  return (
+    <motion.div
+      ref={containerRef}
+      className="overflow-hidden cursor-grab"
+      whileTap={{
+        cursor: 'grabbing',
+      }}
+    >
+      <motion.div
+        ref={trackRef}
+        className="flex gap-6"
+        drag="x"
+        dragConstraints={{
+          right: 0,
+          left: dragConstraint,
+        }}
+        dragElastic={0.2}
+        dragMomentum={false}
+      >
+        {item?.mediaList?.map((story, storyIndex) => (
+          <StoryCard key={`${index}-${storyIndex}-${story.id}`} story={story} />
+        ))}
+      </motion.div>
+    </motion.div>
+  )
+}
+
+export default function ServicePageSec02({ services }) {
   return (
     <section className="bg-transparent">
-      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[48px] sm:pb-[64px] lg:pb-[100px]">
+      <div className="max-w-7xl mx-auto px-6 xl:px-12 pb-[48px] sm:pb-[64px] lg:pb-[100px] ">
         <div className="flex flex-col w-full h-full justify-center items-center">
           {/* Content */}
           <div className="flex flex-col justify-center w-full gap-8 lg:gap-12">
@@ -75,28 +109,7 @@ export default function ServicePageSec02({ services }) {
                     </div>
                   </div>
                   {/* Image */}
-                  <motion.div
-                    ref={containerRef}
-                    className="overflow-hidden cursor-grab"
-                    whileTap={{
-                      cursor: 'grabbing',
-                    }}
-                  >
-                    <motion.div
-                      ref={trackRef}
-                      className="flex gap-6"
-                      drag="x"
-                      dragConstraints={{
-                        right: 0,
-                        left: dragConstraint - 32,
-                      }}
-                      dragElastic={0.15}
-                    >
-                      {item?.mediaList?.map((story) => (
-                        <StoryCard key={story.id} story={story} />
-                      ))}
-                    </motion.div>
-                  </motion.div>
+                  <ServiceCarousel item={item} index={index} />
                   {/* Text */}
                   <div className="flex justify-between w-full gap-8">
                     {/* L */}
