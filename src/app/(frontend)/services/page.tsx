@@ -23,10 +23,15 @@ export default async function page() {
     slug: 'ServicePage',
     depth: 1,
   })
+  const services = await payload.find({
+      collection: 'service',
+      depth: 1, // เพิ่ม depth เพื่อ populate media และ category
+  
+    })
   return (
   <main className='overflow-hidden bg-white'>
         <ServicePageSec01 data={posts}/>
-        <ServicePageSec02/>
+        <ServicePageSec02 services={services?.docs}/>
   </main>
   )
 }
