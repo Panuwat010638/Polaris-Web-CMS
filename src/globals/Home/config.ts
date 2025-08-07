@@ -143,7 +143,7 @@ export const HomePage: GlobalConfig = {
                   type: 'textarea',
 
                   label: 'Detail',
-                  required: true,
+               
                 },
               ],
             },
@@ -285,6 +285,25 @@ export const HomePage: GlobalConfig = {
               label: 'Text',
             },
             {
+              name: 'TryButton',
+              type: 'group',
+              label: 'Button',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Title',
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Url',
+                },
+              ],
+            },
+            {
               name: 'ContentTryTop',
               type: 'group',
               label: 'Content Top',
@@ -338,7 +357,7 @@ export const HomePage: GlobalConfig = {
               label: 'Header',
               required: true,
             },
-             {
+            {
               name: 'ButtonArchitectural',
               type: 'group',
               label: 'Button',
@@ -359,19 +378,17 @@ export const HomePage: GlobalConfig = {
               ],
             },
             {
-                  name: 'imageArchitectural',
-                  type: 'upload',
-                  relationTo: 'media',
-                  label: 'Image Left',
-                },
+              name: 'imageArchitectural',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Image Left',
+            },
             {
               name: 'listArchitectural',
               type: 'array',
               required: true,
               label: 'List of Architectural',
               fields: [
-
-
                 {
                   name: 'image',
                   type: 'upload',

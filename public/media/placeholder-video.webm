@@ -1,0 +1,9 @@
+<!-- This is a placeholder file for videos being processed -->
+<html>
+<body style="margin:0;padding:20px;background:#f0f0f0;font-family:Arial,sans-serif;">
+  <div style="text-align:center;padding:50px;">
+    <h3>🎬 Video Processing...</h3>
+    <p>Your video is being converted to WebM format. Please refresh in a few minutes.</p>
+  </div>
+</body>
+</html>

@@ -20,6 +20,7 @@ import { Contact } from './globals/Contact/config'
 import { FaqPage } from './globals/FAQ/config'
 import { AboutPage } from './globals/About/config'
 import { ServicePage } from './globals/Services/config'
+import { HomePage } from './globals/Home/config'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -31,7 +32,7 @@ export default buildConfig({
     },
   },
   collections: [Service,Users, Media],
-  globals: [AboutPage,ServicePage,FaqPage, Contact, Header, Footer, Social, Ga4, Gtag],
+  globals: [HomePage,AboutPage,ServicePage,FaqPage, Contact, Header, Footer, Social, Ga4, Gtag],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

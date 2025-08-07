@@ -89,6 +89,7 @@ export interface Config {
     defaultIDType: string;
   };
   globals: {
+    homePage: HomePage;
     AboutPage: AboutPage;
     ServicePage: ServicePage;
     faq: Faq;
@@ -100,6 +101,7 @@ export interface Config {
     Gtag: Gtag;
   };
   globalsSelect: {
+    homePage: HomePageSelect<false> | HomePageSelect<true>;
     AboutPage: AboutPageSelect<false> | AboutPageSelect<true>;
     ServicePage: ServicePageSelect<false> | ServicePageSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
@@ -720,6 +722,99 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homePage".
+ */
+export interface HomePage {
+  id: string;
+  HeaderBannerTop: string;
+  HeaderBannerBottom: string;
+  detailBanner: string;
+  mediaBanner: string | Media;
+  ButtonBannerL: {
+    title: string;
+    url: string;
+  };
+  ButtonBannerR: {
+    title: string;
+    url: string;
+  };
+  mainEntityHeader: string;
+  mainEntityHeaderHightlight: string;
+  mainEntityHeaderBack: string;
+  mainEntityImage: string | Media;
+  mainEntityList: {
+    title: string;
+    detail?: string | null;
+    id?: string | null;
+  }[];
+  FrontierHeader: string;
+  FrontierDetail: string;
+  FrontierList: {
+    media: string | Media;
+    title: string;
+    detail: string;
+    id?: string | null;
+  }[];
+  ActionHeader: string;
+  ActionHeaderHighlight: string;
+  ActionDetail: string;
+  ActionButton: {
+    title: string;
+    url: string;
+  };
+  listBackground?:
+    | {
+        Header: string;
+        media?: (string | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  headerTry?: string | null;
+  detailTry?: string | null;
+  textTry?: string | null;
+  TryButton: {
+    title: string;
+    url: string;
+  };
+  ContentTryTop: {
+    image: string | Media;
+    media: string | Media;
+  };
+  ContentTryBottom: {
+    image: string | Media;
+    media: string | Media;
+  };
+  ArchitecturalHeader: string;
+  ButtonArchitectural: {
+    title: string;
+    url: string;
+  };
+  imageArchitectural?: (string | null) | Media;
+  listArchitectural: {
+    image?: (string | null) | Media;
+    id?: string | null;
+  }[];
+  ARTHeader: string;
+  ARTHeaderHighlight: string;
+  ARTMedia1?: (string | null) | Media;
+  ARTMedia2?: (string | null) | Media;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+    description?: string | null;
+    /**
+     * ใส่ keywords สำหรับ SEO (คั่นด้วยเครื่องหมายจุลภาค เช่น keyword1, keyword2)
+     */
+    keywords?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "AboutPage".
  */
 export interface AboutPage {
@@ -962,6 +1057,115 @@ export interface Gtag {
   tag: string;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homePage_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  HeaderBannerTop?: T;
+  HeaderBannerBottom?: T;
+  detailBanner?: T;
+  mediaBanner?: T;
+  ButtonBannerL?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  ButtonBannerR?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  mainEntityHeader?: T;
+  mainEntityHeaderHightlight?: T;
+  mainEntityHeaderBack?: T;
+  mainEntityImage?: T;
+  mainEntityList?:
+    | T
+    | {
+        title?: T;
+        detail?: T;
+        id?: T;
+      };
+  FrontierHeader?: T;
+  FrontierDetail?: T;
+  FrontierList?:
+    | T
+    | {
+        media?: T;
+        title?: T;
+        detail?: T;
+        id?: T;
+      };
+  ActionHeader?: T;
+  ActionHeaderHighlight?: T;
+  ActionDetail?: T;
+  ActionButton?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  listBackground?:
+    | T
+    | {
+        Header?: T;
+        media?: T;
+        id?: T;
+      };
+  headerTry?: T;
+  detailTry?: T;
+  textTry?: T;
+  TryButton?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  ContentTryTop?:
+    | T
+    | {
+        image?: T;
+        media?: T;
+      };
+  ContentTryBottom?:
+    | T
+    | {
+        image?: T;
+        media?: T;
+      };
+  ArchitecturalHeader?: T;
+  ButtonArchitectural?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
+  imageArchitectural?: T;
+  listArchitectural?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  ARTHeader?: T;
+  ARTHeaderHighlight?: T;
+  ARTMedia1?: T;
+  ARTMedia2?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+        keywords?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
