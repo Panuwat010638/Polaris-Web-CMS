@@ -9,6 +9,9 @@ import HomePageSec05 from '../../components/HomePage/HomePageSec05'
 import HomePageSec06 from '../../components/HomePage/HomePageSec06'
 import HomePageSec07 from '../../components/HomePage/HomePageSec07'
 
+export const dynamic = 'force-static'
+export const revalidate = 600
+
 import config from '@/payload.config'
 import { generatePageMetadataGlobal } from '../../lib/generateMetadataPage'
 
