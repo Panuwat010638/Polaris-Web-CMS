@@ -292,6 +292,14 @@ export interface Media {
    */
   duration?: number | null;
   originalMimeType?: string | null;
+  /**
+   * Processing status for video files
+   */
+  processingStatus?: ('pending' | 'processing' | 'complete' | 'error') | null;
+  /**
+   * Temporary file path during processing
+   */
+  tempPath?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -647,6 +655,8 @@ export interface MediaSelect<T extends boolean = true> {
   r2Key?: T;
   duration?: T;
   originalMimeType?: T;
+  processingStatus?: T;
+  tempPath?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

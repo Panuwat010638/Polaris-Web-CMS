@@ -9,7 +9,8 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   let url = serverUrl + '/OpenGraph.png'
 
   if (image && typeof image === 'object' && 'url' in image) {
-    const ogUrl = image.sizes?.og?.url
+    // Check if sizes property exists (for backward compatibility)
+    const ogUrl = (image as any).sizes?.og?.url
     url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
   }
 
@@ -122,7 +123,7 @@ export const generateMeta = async (args: GenerateMetaArgs): Promise<Metadata> =>
     return `${serverUrl}/${collection}/${id}`
   }
   // Get Open Graph image  
-  const ogImage = getImageURL(doc?.mediaList[0]?.media) // Event has 'image' field directly
+  const ogImage = getImageURL(doc?.mediaList?.[0]?.media) // Service has 'mediaList' field
   
   const title = getTitle()
   const description = getDescription()

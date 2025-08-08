@@ -26,13 +26,13 @@ async function initFFmpeg() {
           const ffmpegStatic = await import('ffmpeg-static')
           ffmpegPath = ffmpegStatic.default
           console.log('🔥 Using FFmpeg from ffmpeg-static import:', ffmpegPath)
-        } catch (error) {
+        } catch (_error) {
           console.log('🔥 Fallback to system FFmpeg')
           ffmpegPath = 'ffmpeg'
         }
       }
     }
-  } catch (error) {
+  } catch (_error) {
     console.log('🔥 FFmpeg initialization failed, using system FFmpeg')
     ffmpegPath = 'ffmpeg'
   }
@@ -54,7 +54,8 @@ export async function isFFmpegAvailable(): Promise<boolean> {
     let correctedPath = path
     if (path.includes('.next') && path.includes('vendor-chunks')) {
       const projectRoot = process.cwd()
-      correctedPath = require('path').join(projectRoot, 'node_modules', 'ffmpeg-static', 'ffmpeg.exe')
+      const pathModule = await import('path')
+      correctedPath = pathModule.join(projectRoot, 'node_modules', 'ffmpeg-static', 'ffmpeg.exe')
       console.log('🔥 Corrected FFmpeg path:', correctedPath)
     }
     
@@ -62,7 +63,7 @@ export async function isFFmpegAvailable(): Promise<boolean> {
     console.log('🔥 FFmpeg version:', result.split('\n')[0])
     return true
   } catch (error) {
-    console.log('🔥 FFmpeg check failed:', error.message)
+    console.log('🔥 FFmpeg check failed:', error instanceof Error ? error.message : String(error))
     return false
   }
 }

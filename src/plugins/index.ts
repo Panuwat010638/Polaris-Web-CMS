@@ -4,21 +4,21 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { Plugin } from 'payload'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 
-import { Event } from '@/payload-types'
+import { Service } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
-const generateTitle: GenerateTitle<Event> = ({ doc }) => {
-  return doc?.name ? `${doc.name} | Polaris Ink` : 'Polaris Ink'
+const generateTitle: GenerateTitle<Service> = ({ doc }) => {
+  return doc?.title ? `${doc.title} | Polaris Ink` : 'Polaris Ink'
 }
 
-const generateURL: GenerateURL<Event> = ({ doc }) => {
-  return `${getServerSideURL()}/event/${doc.id}`
+const generateURL: GenerateURL<Service> = ({ doc }) => {
+  return `${getServerSideURL()}/services/${doc.slug}`
 }
 
 export const plugins: Plugin[] = [
   seoPlugin({
-    collections: ['event', 'blogs'],
-    globals: ['homePage', 'EventPage', 'BlogPage'],
+    collections: ['services'],
+    globals: ['homePage', 'servicePage', 'aboutPage'],
     uploadsCollection: 'media',
     generateTitle,
     generateURL,

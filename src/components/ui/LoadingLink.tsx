@@ -2,7 +2,6 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { useLoading } from '@/contexts/LoadingContext'
 
 interface LoadingLinkProps {
   href: string
@@ -25,7 +24,7 @@ export default function LoadingLink({
   // Removed loading trigger to avoid double loading
   // Let Next.js handle loading via loading.tsx files
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (_e: React.MouseEvent) => {
     onClick?.()
   }
 

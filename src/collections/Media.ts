@@ -272,7 +272,7 @@ async function uploadToR2(buffer: Buffer, key: string, contentType: string = 'im
       fs.writeFileSync(localPath, buffer);
       console.log('🔥 File saved locally:', localPath);
     } catch (localError) {
-      console.log('🔥 Could not save local file (expected in serverless):', localError.message);
+      console.log('🔥 Could not save local file (expected in serverless):', localError instanceof Error ? localError.message : String(localError));
       // ไม่ throw error เพราะเราอยู่ใน serverless environment
     }
     
@@ -363,6 +363,30 @@ export const Media: CollectionConfig = {
         hidden: true,
       },
     },
+    {
+      name: 'processingStatus',
+      type: 'select',
+      options: [
+        { label: 'Pending', value: 'pending' },
+        { label: 'Processing', value: 'processing' },
+        { label: 'Complete', value: 'complete' },
+        { label: 'Error', value: 'error' },
+      ],
+      defaultValue: 'complete',
+      admin: {
+        readOnly: true,
+        description: 'Processing status for video files',
+      },
+    },
+    {
+      name: 'tempPath',
+      type: 'text',
+      admin: {
+        readOnly: true,
+        hidden: true,
+        description: 'Temporary file path during processing',
+      },
+    },
   ],
   upload: {
     staticDir: path.resolve(dirname, '../../public/media'),
@@ -377,13 +401,12 @@ export const Media: CollectionConfig = {
         if (req.file) {
           try {
             console.log('🔥 Processing uploaded file:', req.file.name);
-            console.log('🔥 File type:', req.file.type);
             console.log('🔥 File mimetype:', req.file.mimetype);
             console.log('🔥 File size:', req.file.data?.length || 'unknown');
             
             const uploadedFile = req.file;
             const fileBuffer = uploadedFile.data;
-            const originalMimeType = uploadedFile.type || uploadedFile.mimetype || 'application/octet-stream';
+            const originalMimeType = uploadedFile.mimetype || 'application/octet-stream';
             
             console.log('🔥 Original file MIME type:', originalMimeType);
             console.log('🔥 Is image?', isImageFile(originalMimeType));
@@ -631,7 +654,7 @@ export const Media: CollectionConfig = {
             }
           } catch (error) {
             console.error('🔥 Error processing file:', error);
-            console.error('🔥 Error stack:', error.stack);
+            console.error('🔥 Error stack:', error instanceof Error ? error.stack : 'No stack available');
             
             // Fallback: บันทึกไฟล์ต้นฉบับ
             try {
@@ -642,7 +665,7 @@ export const Media: CollectionConfig = {
               const filename = `${originalFilename.name}-${timestamp}${originalFilename.ext}`;
               const r2Key = generateR2Key(uploadedFile.name, 'media', originalFilename.ext.replace('.', ''));
               
-              const r2Url = await uploadToR2(fileBuffer, r2Key, uploadedFile.type || uploadedFile.mimetype);
+              const r2Url = await uploadToR2(fileBuffer, r2Key, uploadedFile.mimetype);
               const localUrl = `/media/${path.basename(r2Key)}`;
               
               return {
@@ -650,7 +673,7 @@ export const Media: CollectionConfig = {
                 r2Key,
                 filename: filename,
                 filesize: fileBuffer.length,
-                mimeType: uploadedFile.type || uploadedFile.mimetype,
+                mimeType: uploadedFile.mimetype,
                 url: localUrl,
               };
             } catch (fallbackError) {

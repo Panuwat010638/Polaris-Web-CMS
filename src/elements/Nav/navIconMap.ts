@@ -38,25 +38,20 @@ export const navIconMap: Partial<
   // Globals
   header: PanelTopClose,
   footer: PanelTopOpen,
-  colors:Palette ,
   contact: Phone,
-  treetype:Flower ,
-  EventPage: Newspaper,
   homePage: Home,
-  ProductPage:Box,
-  productsformat:Trees ,
-  "loyalty-rewards":Crown ,
+  AboutPage: BookMarked,
+  ServicePage: Box,
+  faq: Newspaper,
+  social: Group,
+  cta: Puzzle,
+  Ga4: ListOrdered,
+  Gtag: Crown,
+  
   // Collections
   media: Image,
-  products:Box,
   users: User,
-  events: Newspaper,
-  coupons:Puzzle,
-  customers:Contact,
-  "user-carts":ShoppingCart,
-  orders:ListOrdered,
-  categories:Group,
-  AboutPage:BookMarked ,
+  service: Box,
 }
 
 export const getNavIcon = (slug: string) =>

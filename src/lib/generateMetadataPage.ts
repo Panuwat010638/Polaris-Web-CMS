@@ -43,8 +43,8 @@ export async function generatePageMetadataGlobal({
     let url = serverUrl + '/OpenGraph.png'
 
     if (image && typeof image === 'object' && 'url' in image) {
-      const ogUrl = image.sizes?.og?.url
-      url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
+      // Use the direct URL since sizes property is not available
+      url = serverUrl + image.url
     }
     return url
   }
