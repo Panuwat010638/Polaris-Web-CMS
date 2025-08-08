@@ -24,8 +24,8 @@ const StoryCard = ({ story }) => {
           'flex justify-center items-center absolute inset-0 w-full h-full overflow-hidden relative pointer-events-none'
         }
         videoClassname={'flex justify-center items-center w-full h-full object-cover'}
-        imageClassname={'w-full h-full object-contain object-center'}
-        heroUiClassname={'w-full h-full object-contain object-center'}
+        imageClassname={'w-full h-full object-cover object-center'}
+        heroUiClassname={'w-full h-full object-cover object-center'}
       />
     </motion.div>
   )

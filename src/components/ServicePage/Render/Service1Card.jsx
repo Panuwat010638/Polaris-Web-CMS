@@ -16,7 +16,7 @@ export default function Service1Card({ header, detail, media }) {
                 src={media}
                 mute={true}
                 mainClassname={'flex justify-center items-center w-full h-full overflow-hidden relative'}
-                videoClassname={'flex justify-center items-center w-full h-full'}
+                videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                 imageClassname={'w-full h-full object-contain object-center'}
                 heroUiClassname={'w-full h-full object-contain object-center'}
               />

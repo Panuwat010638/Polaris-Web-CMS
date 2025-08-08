@@ -26,7 +26,7 @@ export default async function page() {
   const services = await payload.find({
       collection: 'service',
       depth: 1, // เพิ่ม depth เพื่อ populate media และ category
-  
+      sort: 'createdAt',
     })
   return (
   <main className='overflow-hidden bg-white'>

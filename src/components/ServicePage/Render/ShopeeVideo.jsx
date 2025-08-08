@@ -17,7 +17,7 @@ export default function ShopeeVideo({ between, right, left }) {
                 src={left?.media}
                 mute={true}
                 mainClassname={'flex justify-center items-center w-full h-full lg:h-[670px] overflow-hidden'}
-                videoClassname={'flex justify-center items-center w-full h-full'}
+                videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                 imageClassname={'w-full h-full object-cover object-center'}
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />
@@ -42,7 +42,7 @@ export default function ShopeeVideo({ between, right, left }) {
                 src={right?.media}
                 mute={true}
                 mainClassname={'flex justify-center items-center w-full h-full lg:h-[670px] overflow-hidden'}
-                videoClassname={'flex justify-center items-center w-full h-full'}
+                videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                 imageClassname={'w-full h-full object-cover object-center'}
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />

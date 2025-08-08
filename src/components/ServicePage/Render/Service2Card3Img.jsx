@@ -17,7 +17,7 @@ export default function Service2Card3Img({ header, detail, media1, media2, media
                   src={media1}
                   mute={true}
                   mainClassname={'flex justify-center items-center w-full h-full relative'}
-                  videoClassname={'flex justify-center items-center w-full h-full'}
+                  videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                   imageClassname={'w-full h-full object-cover object-center'}
                   heroUiClassname={'w-full h-full object-cover object-center'}
                 />
@@ -25,7 +25,7 @@ export default function Service2Card3Img({ header, detail, media1, media2, media
                   src={media2}
                   mute={true}
                   mainClassname={'flex justify-center items-center w-full h-full relative'}
-                  videoClassname={'flex justify-center items-center w-full h-full'}
+                  videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                   imageClassname={'w-full h-full object-cover object-center'}
                   heroUiClassname={'w-full h-full object-cover object-center'}
                 />
@@ -35,7 +35,7 @@ export default function Service2Card3Img({ header, detail, media1, media2, media
                 src={media3}
                 mute={true}
                 mainClassname={'flex justify-center items-center w-full h-full relative'}
-                videoClassname={'flex justify-center items-center w-full h-full'}
+                videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                 imageClassname={'w-full h-full object-cover object-center'}
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />

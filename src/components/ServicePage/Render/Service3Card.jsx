@@ -16,10 +16,10 @@ export default function Service3Card({ content }) {
                 <Media
                   src={item?.media}
                   mute={true}
-                  mainClassname={'flex justify-center items-center w-full h-full'}
-                  videoClassname={'flex justify-center items-center w-full h-full'}
+                  mainClassname={'flex justify-center items-center w-full h-full lg:h-[425px]'}
+                  videoClassname={'flex justify-center items-center w-full h-full object-cover'}
                   imageClassname={'w-full h-full object-cover object-center'}
-                  heroUiClassname={'w-full h-full object-cover object-center'}
+                  heroUiClassname={'w-full h-full object-cover'}
                 />
 
                 <div className="flex flex-col items-center w-full gap-4">
