@@ -11,11 +11,11 @@ interface PageLoaderProps {
   className?: string
 }
 
-export default function PageLoader({ 
-  isLoading = true, 
+export default function PageLoader({
+  isLoading = true,
   progress = 0,
   currentStep = 'Loading',
-  className = '' 
+  className = '',
 }: PageLoaderProps) {
   const [displayProgress, setDisplayProgress] = useState(0)
 
@@ -36,15 +36,15 @@ export default function PageLoader({
         { time: 1500, progress: 100 },
       ]
 
-      const timeouts = intervals.map(({ time, progress: targetProgress }) => 
+      const timeouts = intervals.map(({ time, progress: targetProgress }) =>
         setTimeout(() => {
           setDisplayProgress(targetProgress)
-        }, time)
+        }, time),
       )
 
       // Cleanup timeouts if component unmounts
       return () => {
-        timeouts.forEach(timeout => clearTimeout(timeout))
+        timeouts.forEach((timeout) => clearTimeout(timeout))
       }
     }
   }, [isLoading, progress])
@@ -60,12 +60,11 @@ export default function PageLoader({
     >
       {/* Main loading content */}
       <div className="flex flex-col items-center space-y-12">
-        
         {/* Logo */}
         <div className="relative">
           <Image
             src="/assets/Images/Home/tflogoslide01.png"
-            alt="TF Dance"
+            alt="Polaris Ink"
             width={200}
             height={200}
             className="object-contain"
@@ -76,9 +75,7 @@ export default function PageLoader({
         {/* Progress section */}
         <div className="flex flex-col items-center space-y-4">
           {/* Loading text with current step */}
-          <h3 className="text-lg font-normal text-gray-700 tracking-wide">
-            {currentStep}
-          </h3>
+          <h3 className="text-lg font-normal text-gray-700 tracking-wide">{currentStep}</h3>
 
           {/* Progress bar container */}
           <div
@@ -93,11 +90,8 @@ export default function PageLoader({
           </div>
 
           {/* Progress percentage */}
-          <div className="text-sm font-medium text-gray-600">
-            {Math.round(displayProgress)}%
-          </div>
+          <div className="text-sm font-medium text-gray-600">{Math.round(displayProgress)}%</div>
         </div>
-
       </div>
     </motion.div>
   )

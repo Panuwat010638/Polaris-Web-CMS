@@ -12,16 +12,10 @@ export default function HomePageSec05({ data }) {
         <div className="flex flex-col w-full h-full justify-center items-center relative">
           {/* Content */}
           <div className="flex flex-col items-center justify-center w-full sm:w-[592px] lg:w-full gap-10 lg:gap-14 relative">
-            <div className="flex justify-start items-center w-fit h-full absolute top-0 left-0 z-1">
-              <b
-                className=" hidden
-              text-[96px] font-semibold  text-transparent 
-              bg-clip-text bg-gradient-to-r from-[#D0D0D0] to-[#000000] rotate-90 lg:rotate-[270deg]"
-              >
-                {data?.textTry}
-              </b>
+            <div className="flex justify-start items-center w-fit h-full absolute top-0 left-[-24px] sm:left-0 z-1">
               <svg
                 width="94"
+                className="hidden lg:block"
                 height="668"
                 viewBox="0 0 94 668"
                 fill="none"
@@ -41,7 +35,38 @@ export default function HomePageSec05({ data }) {
                     gradientUnits="userSpaceOnUse"
                   >
                     <stop />
-                    <stop offset="1" stop-color="#D0D0D0" />
+                    <stop offset="1" stopColor="#D0D0D0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <svg
+                width="110"
+                height="1043"
+                className='lg:hidden relative left-[-16px]'
+                viewBox="0 0 110 1043"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M-4 35.0238L105.5 0.0738247L105.5 22.1238L10.7 51.0738L13.7 44.7738L13.7 60.9738L10.7 54.5238L105.5 81.2238L105.5 102.524L-4.00001 70.1238L-4 35.0238ZM-4.00001 119.607L77.45 119.607L77.45 140.457L-4.00001 140.457L-4.00001 119.607ZM61.85 108.207L77.45 108.207L77.45 140.457L61.85 140.457L61.85 108.207ZM87.2 127.257C87.2 123.157 88.25 120.107 90.35 118.107C92.55 116.207 95.25 115.257 98.45 115.257C101.85 115.257 104.6 116.207 106.7 118.107C108.8 120.107 109.85 123.157 109.85 127.257C109.85 131.357 108.8 134.357 106.7 136.257C104.6 138.157 101.85 139.107 98.45 139.107C95.25 139.107 92.55 138.157 90.35 136.257C88.25 134.357 87.2 131.357 87.2 127.257ZM-4.00001 164.487L77.45 164.487L77.45 180.987L42.95 180.987L42.95 180.537C54.65 180.537 63.5 183.037 69.5 188.037C75.5 193.037 78.5 200.387 78.5 210.087L78.5 213.087L60.35 213.087L60.35 207.387C60.35 200.387 58.45 194.937 54.65 191.037C50.95 187.237 45.55 185.337 38.45 185.337L-4.00001 185.337L-4.00001 164.487ZM-5.05001 264.193C-5.05001 256.693 -4.10001 250.493 -2.20001 245.593C-0.200013 240.793 3.09999 237.193 7.69999 234.793C12.4 232.393 18.7 231.193 26.6 231.193L100.4 231.343L100.4 250.843L25.25 250.693C21.25 250.693 18.15 251.743 15.95 253.843C13.85 256.043 12.8 259.143 12.8 263.143L12.8 275.893L-5.05001 275.893L-5.05001 264.193ZM62.15 218.293L77.45 218.293L77.45 275.893L62.15 275.893L62.15 218.293ZM-6.55002 321.143C-6.55002 311.743 -3.45002 304.443 2.74998 299.243C8.94999 294.143 18.15 291.593 30.35 291.593L77.6 291.593L77.6 312.443L28.55 312.443C23.55 312.443 19.55 313.843 16.55 316.643C13.65 319.443 12.2 323.243 12.2 328.043C12.2 332.843 13.75 336.743 16.85 339.743C19.95 342.843 24.15 344.393 29.45 344.393L77.6 344.393L77.6 365.243L-4.00002 365.243L-4.00002 348.743L30.65 348.743L30.65 350.393C22.45 350.393 15.6 349.343 10.1 347.243C4.59998 345.143 0.449983 341.993 -2.35002 337.793C-5.15002 333.593 -6.55002 328.343 -6.55002 322.043L-6.55002 321.143ZM-4.00002 438.544L20.15 438.544L20.15 435.094L47 435.094C51.7 435.094 55.2 433.944 57.5 431.644C59.8 429.344 60.95 425.794 60.95 420.994C60.95 418.494 60.9 415.494 60.8 411.994C60.7 408.494 60.55 404.944 60.35 401.344C60.25 397.844 60.1 394.694 59.9 391.894L77.6 391.894C77.8 394.194 78 396.794 78.2 399.694C78.4 402.594 78.5 405.544 78.5 408.544C78.6 411.644 78.65 414.544 78.65 417.244C78.65 425.644 77.55 432.594 75.35 438.094C73.15 443.694 69.7 447.894 65 450.694C60.3 453.594 54.15 455.044 46.55 455.044L-4.00002 455.044L-4.00002 438.544ZM-6.10002 412.294C-6.10002 406.394 -5.05002 401.194 -2.95002 396.694C-0.85002 392.294 2.14998 388.844 6.04998 386.344C9.94998 383.944 14.65 382.744 20.15 382.744C26.15 382.744 31.05 384.194 34.85 387.094C38.65 390.094 41.5 394.244 43.4 399.544C45.3 404.944 46.25 411.244 46.25 418.444L46.25 437.344L33.8 437.344L33.8 418.144C33.8 413.344 32.6 409.644 30.2 407.044C27.9 404.544 24.9 403.294 21.2 403.294C17.5 403.294 14.5 404.544 12.2 407.044C9.89998 409.644 8.74998 413.344 8.74998 418.144C8.74998 421.044 9.24998 423.694 10.25 426.094C11.35 428.594 13.15 430.644 15.65 432.244C18.25 433.944 21.75 434.894 26.15 435.094L20.3 440.194C14.6 439.694 9.79998 438.294 5.89998 435.994C1.99998 433.794 -1.00002 430.694 -3.10002 426.694C-5.10002 422.794 -6.10002 417.994 -6.10002 412.294ZM-4.00002 478.427L105.5 478.427L105.5 499.277L-4.00002 499.277L-4.00002 478.427ZM89.9 468.227L105.5 468.227L105.5 499.277L89.9 499.277L89.9 468.227ZM-4.00003 578.704L89.75 578.704L89.75 600.004L-4.00003 600.004L-4.00003 578.704ZM86.75 547.054L105.5 547.054L105.5 631.654L86.75 631.654L86.75 547.054ZM-4.00003 642.172L77.45 642.172L77.45 658.672L42.95 658.672L42.95 658.222C54.65 658.222 63.5 660.722 69.5 665.722C75.5 670.722 78.5 678.072 78.5 687.772L78.5 690.772L60.35 690.772L60.35 685.072C60.35 678.072 58.45 672.622 54.65 668.722C50.95 664.922 45.55 663.022 38.45 663.022L-4.00003 663.022L-4.00003 642.172ZM-36.1 704.811L-18.25 704.811L-18.25 720.111C-18.25 723.011 -17.85 725.411 -17.05 727.311C-16.35 729.311 -15.15 730.961 -13.45 732.261C-11.85 733.561 -9.60003 734.561 -6.70003 735.261L77.45 757.161L77.45 777.111L-11.2 752.961C-17.3 751.361 -22.15 749.111 -25.75 746.211C-29.45 743.311 -32.1 739.561 -33.7 734.961C-35.3 730.461 -36.1 724.861 -36.1 718.161L-36.1 704.811ZM-2.20003 730.161L14.3 730.161L14.3 747.561L-2.20004 747.561L-2.20003 730.161ZM-2.20003 723.111L77.45 696.711L77.45 717.711L-2.20004 742.761L-2.20003 723.111ZM29 785.629L47.3 785.629L47.3 846.379L29 846.379L29 785.629ZM-6.85004 905.004C-6.85004 897.804 -5.70004 891.454 -3.40004 885.954C-1.10004 880.454 1.99996 875.804 5.89996 872.004C9.89996 868.204 14.4 865.304 19.4 863.304C24.4 861.404 29.6 860.454 35 860.454L38.15 860.454C43.75 860.454 49.05 861.454 54.05 863.454C59.15 865.554 63.65 868.504 67.55 872.304C71.55 876.204 74.65 880.904 76.85 886.404C79.15 891.904 80.3 898.104 80.3 905.004C80.3 911.904 79.15 918.104 76.85 923.604C74.65 929.104 71.55 933.754 67.55 937.554C63.65 941.454 59.15 944.404 54.05 946.404C49.05 948.404 43.75 949.404 38.15 949.404L35 949.404C29.6 949.404 24.4 948.404 19.4 946.404C14.4 944.504 9.89996 941.654 5.89996 937.854C1.99996 934.054 -1.10004 929.404 -3.40004 923.904C-5.70004 918.404 -6.85004 912.104 -6.85004 905.004ZM11 905.004C11 910.104 12.1 914.404 14.3 917.904C16.6 921.404 19.65 924.054 23.45 925.854C27.35 927.654 31.75 928.554 36.65 928.554C41.65 928.554 46.05 927.604 49.85 925.704C53.75 923.904 56.8 921.204 59 917.604C61.3 914.104 62.45 909.904 62.45 905.004C62.45 900.104 61.3 895.854 59 892.254C56.8 888.754 53.75 886.054 49.85 884.154C46.05 882.254 41.65 881.304 36.65 881.304C31.75 881.304 27.35 882.204 23.45 884.004C19.65 885.904 16.6 888.604 14.3 892.104C12.1 895.604 11 899.904 11 905.004ZM-4.00004 967.661L77.45 967.661L77.45 984.161L42.5 984.161L42.5 982.661C50.8 982.661 57.7 983.761 63.2 985.961C68.8 988.161 73 991.411 75.8 995.711C78.6 1000.11 80 1005.56 80 1012.06L80 1012.96C80 1022.66 76.85 1030.01 70.55 1035.01C64.35 1040.01 55.05 1042.51 42.65 1042.51L-4.00005 1042.51L-4.00005 1021.66L44.45 1021.66C49.45 1021.66 53.5 1020.21 56.6 1017.31C59.7 1014.51 61.25 1010.61 61.25 1005.61C61.25 1000.51 59.65 996.361 56.45 993.161C53.35 990.061 49.15 988.511 43.85 988.511L-4.00005 988.511L-4.00004 967.661Z"
+                  fill="url(#paint0_linear_576_1713)"
+              
+                />
+                <defs>
+                  <linearGradient
+                    id="paint0_linear_576_1713"
+                    x1="32.9999"
+                    y1="1109"
+                    x2="33"
+                    y2="-59"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop  />
+                    <stop
+                      offset="1"
+                      stopColor="#D0D0D0"
+      
+                    />
                   </linearGradient>
                 </defs>
               </svg>
@@ -61,12 +86,12 @@ export default function HomePageSec05({ data }) {
             {/* Content */}
             <div className="flex flex-col items-end justify-center w-full gap-8 lg:gap-10">
               {/* Top */}
-              <div className="flex items-center justify-between w-full lg:w-[880px] lg:gap-[72px] relative z-10">
+              <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full lg:w-[880px] gap-4 lg:gap-[72px] relative z-10">
                 <Media
                   src={data?.ContentTryTop?.image}
                   mute={true}
                   mainClassname={
-                    'flex justify-center items-center w-full lg:w-[175px] h-full overflow-hidden'
+                    'flex justify-center items-center w-[175px] h-full overflow-hidden'
                   }
                   videoClassname={'w-full h-full object-cover'}
                   imageClassname={'w-full h-full object-contain object-center'}
@@ -77,21 +102,22 @@ export default function HomePageSec05({ data }) {
                   height="71"
                   viewBox="0 0 78 71"
                   fill="none"
+                  className=" rotate-90 lg:rotate-0 scale-75 lg:scale-100"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
                     d="M5 36L62 36"
                     stroke="black"
-                    stroke-width="9"
-                    stroke-linecap="square"
-                    stroke-linejoin="round"
+                    strokeWidth="9"
+                    strokeLinecap="square"
+                    strokeLinejoin="round"
                   />
                   <path
                     d="M44 7L73 35.5L44 64"
                     stroke="black"
-                    stroke-width="9"
-                    stroke-linecap="square"
-                    stroke-linejoin="round"
+                    strokeWidth="9"
+                    strokeLinecap="square"
+                    strokeLinejoin="round"
                   />
                 </svg>
                 <div className="flex justify-center items-center w-screen sm:w-full lg:w-[calc(100%-325px)] h-full lg:h-[250px] ">
@@ -109,12 +135,12 @@ export default function HomePageSec05({ data }) {
                 </div>
               </div>
               {/* Bottom */}
-              <div className="flex items-center justify-between w-full lg:w-[880px] lg:gap-[72px] relative z-10">
+              <div className="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full lg:w-[880px] gap-4 lg:gap-[72px] relative z-10">
                 <Media
                   src={data?.ContentTryBottom?.image}
                   mute={true}
                   mainClassname={
-                    'flex justify-center items-center w-full lg:w-[175px] h-full overflow-hidden'
+                    'flex justify-center items-center w-[175px] h-full overflow-hidden'
                   }
                   videoClassname={'w-full h-full object-cover'}
                   imageClassname={'w-full h-full object-contain object-center'}
@@ -125,21 +151,22 @@ export default function HomePageSec05({ data }) {
                   height="71"
                   viewBox="0 0 78 71"
                   fill="none"
+                  className=" rotate-90 lg:rotate-0 scale-75 lg:scale-100"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <path
                     d="M5 36L62 36"
                     stroke="black"
-                    stroke-width="9"
-                    stroke-linecap="square"
-                    stroke-linejoin="round"
+                    strokeWidth="9"
+                    strokeLinecap="square"
+                    strokeLinejoin="round"
                   />
                   <path
                     d="M44 7L73 35.5L44 64"
                     stroke="black"
-                    stroke-width="9"
-                    stroke-linecap="square"
-                    stroke-linejoin="round"
+                    strokeWidth="9"
+                    strokeLinecap="square"
+                    strokeLinejoin="round"
                   />
                 </svg>
                 <div className="flex justify-center items-center w-screen sm:w-full lg:w-[calc(100%-325px)] h-full lg:h-[250px]">

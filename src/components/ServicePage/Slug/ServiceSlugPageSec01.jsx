@@ -25,9 +25,9 @@ export default function ServiceSlugPageSec01({ data, service }) {
                   <path
                     d="M4.58398 3L7.58398 6L4.58398 9"
                     stroke="#605F5F"
-                    stroke-width="0.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="0.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                 </svg>
               </div>
@@ -48,9 +48,9 @@ export default function ServiceSlugPageSec01({ data, service }) {
                   <path
                     d="M4.58398 3L7.58398 6L4.58398 9"
                     stroke="#605F5F"
-                    stroke-width="0.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="0.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                 </svg>
               </div>
@@ -90,16 +90,16 @@ export default function ServiceSlugPageSec01({ data, service }) {
               <path
                 d="M5 35.7188H99"
                 stroke="black"
-                stroke-width="9"
-                stroke-linecap="square"
-                stroke-linejoin="round"
+                strokeWidth="9"
+                strokeLinecap="square"
+                strokeLinejoin="round"
               />
               <path
                 d="M81 7L110 35.5L81 64"
                 stroke="black"
-                stroke-width="9"
-                stroke-linecap="square"
-                stroke-linejoin="round"
+                strokeWidth="9"
+                strokeLinecap="square"
+                strokeLinejoin="round"
               />
             </svg>
           </div>

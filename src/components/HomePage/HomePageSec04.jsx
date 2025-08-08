@@ -10,11 +10,11 @@ export default function HomePageSec04({ data }) {
           {/* Header */}
           <div className="flex flex-col items-center w-full sm:w-[592px] lg:w-full gap-3">
             {/* Top */}
-            <div className="flex flex-col lg:flex-row items-center justify-center w-full gap-4">
-              <h2 className="text-[18px] ss:text-[24px] sm:text-[36px] lg:text-[48px]  text-black font-montserrat font-bold italic text-center whitespace-pre-line leading-[105%]">
+            <div className="flex flex-col lg:flex-row items-center justify-center w-full gap-1 lg:gap-4">
+              <h2 className="text-[20px] ss:text-[24px] sm:text-[36px] lg:text-[48px]  text-black font-montserrat font-bold italic text-center whitespace-pre-line leading-[105%]">
                 {data?.ActionHeader}
               </h2>
-              <h2 className="text-[18px] ss:text-[24px] sm:text-[36px] lg:text-[48px] text-transparent inline bg-clip-text bg-gradient-to-br from-[#e29eff] from-[40%] to-[#00FDBB] font-montserrat font-bold italic text-center whitespace-pre-line leading-[105%]">
+              <h2 className="text-[20px] ss:text-[24px] sm:text-[36px] lg:text-[48px] text-transparent inline bg-clip-text bg-gradient-to-br from-[#e29eff] from-[40%] to-[#00FDBB] font-montserrat font-bold italic text-center whitespace-pre-line leading-[105%]">
                 {data?.ActionHeaderHighlight}
               </h2>
             </div>

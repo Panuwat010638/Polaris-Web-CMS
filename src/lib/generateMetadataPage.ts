@@ -31,7 +31,7 @@ export async function generatePageMetadataGlobal({
   slug,
   path,
 
-  brandName = 'TF Dance',
+  brandName = 'Polaris Ink',
 }: {
   path: string
   slug: ValidGlobalSlugs

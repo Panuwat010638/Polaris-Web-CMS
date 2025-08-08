@@ -10,7 +10,7 @@ export default function HomePageSec02({ data }) {
           <div className="flex flex-col items-center justify-center w-full h-full gap-6 sm:gap-10 lg:gap-[46px]">
             {/* Header */}
             <div className="flex justify-center items-center w-full">
-              <h2 className="text-[18px] ss:text-[24px] sm:text-[36px] lg:text-[48px] text-white font-montserrat font-medium text-center whitespace-pre-line leading-[105%]">
+              <h2 className="text-[20px] ss:text-[24px] sm:text-[36px] lg:text-[48px] text-white font-montserrat font-medium text-center whitespace-pre-line leading-[105%]">
                 {data?.mainEntityHeader}
                 <span className="text-[#C30EFF]">{data?.mainEntityHeaderHightlight}</span>
                 {data?.mainEntityHeaderBack}

@@ -21,6 +21,7 @@ import { FaqPage } from './globals/FAQ/config'
 import { AboutPage } from './globals/About/config'
 import { ServicePage } from './globals/Services/config'
 import { HomePage } from './globals/Home/config'
+import { Cta } from './globals/ShareSchema/CTA'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -31,8 +32,20 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Service,Users, Media],
-  globals: [HomePage,AboutPage,ServicePage,FaqPage, Contact, Header, Footer, Social, Ga4, Gtag],
+  collections: [Service, Users, Media],
+  globals: [
+    HomePage,
+    AboutPage,
+    ServicePage,
+    FaqPage,
+    Contact,
+    Header,
+    Footer,
+    Social,
+    Cta,
+    Ga4,
+    Gtag,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

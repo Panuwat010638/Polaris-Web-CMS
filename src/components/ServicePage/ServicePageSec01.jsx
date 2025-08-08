@@ -37,16 +37,16 @@ export default function ServicePageSec01({ data }) {
               <path
                 d="M5 35.7188H99"
                 stroke="black"
-                stroke-width="9"
-                stroke-linecap="square"
-                stroke-linejoin="round"
+                strokeWidth="9"
+                strokeLinecap="square"
+                strokeLinejoin="round"
               />
               <path
                 d="M81 7L110 35.5L81 64"
                 stroke="black"
-                stroke-width="9"
-                stroke-linecap="square"
-                stroke-linejoin="round"
+                strokeWidth="9"
+                strokeLinecap="square"
+                strokeLinejoin="round"
               />
             </svg>
           </div>

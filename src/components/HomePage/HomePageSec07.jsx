@@ -23,7 +23,7 @@ export default function HomePageSec07({ data }) {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <line x1="107" y1="3.5" y2="3.5" stroke="#00FDBB" stroke-width="7" />
+                <line x1="107" y1="3.5" y2="3.5" stroke="#00FDBB" strokeWidth="7" />
               </svg>
               <h3 className="text-[40px] lg:text-[36px] xl:text-[48px] text-[#D068F3] font-semibold whitespace-pre-line leading-[105%]">
                 {data?.ARTHeaderHighlight}

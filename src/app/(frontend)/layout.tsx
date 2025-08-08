@@ -10,6 +10,7 @@ import { draftMode } from 'next/headers'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { LivePreviewListener } from '../../components/LivePreviewListener'
+import Cta from "../../components/ShareComponent/Cta"
 
 
 
@@ -57,6 +58,10 @@ const { isEnabled: draft } = await draftMode()
     slug: 'social',
     depth: 1,
   })
+  const cta = await payload.findGlobal({
+    slug: 'cta',
+    depth: 1,
+  })
   const ga4 = await payload.findGlobal({
     slug: 'Ga4',
     depth: 1,
@@ -76,6 +81,7 @@ const { isEnabled: draft } = await draftMode()
         <Navbar data={headerData} social={social}/>
         {children}
         {draft && <LivePreviewListener />}
+        <Cta data={cta}/>
         <FooterTextSlide data={footerData}/>
         <Footer data={footerData} social={social} />
       </body>

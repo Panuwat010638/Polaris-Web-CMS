@@ -97,6 +97,7 @@ export interface Config {
     header: Header;
     footer: Footer;
     social: Social;
+    cta: Cta;
     Ga4: Ga4;
     Gtag: Gtag;
   };
@@ -109,6 +110,7 @@ export interface Config {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     social: SocialSelect<false> | SocialSelect<true>;
+    cta: CtaSelect<false> | CtaSelect<true>;
     Ga4: Ga4Select<false> | Ga4Select<true>;
     Gtag: GtagSelect<false> | GtagSelect<true>;
   };
@@ -1040,6 +1042,21 @@ export interface Social {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cta".
+ */
+export interface Cta {
+  id: string;
+  header?: string | null;
+  detail?: string | null;
+  Button: {
+    title: string;
+    url: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "Ga4".
  */
 export interface Ga4 {
@@ -1378,6 +1395,23 @@ export interface SocialSelect<T extends boolean = true> {
   line?: T;
   facebookCheckbox?: T;
   facebook?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cta_select".
+ */
+export interface CtaSelect<T extends boolean = true> {
+  header?: T;
+  detail?: T;
+  Button?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

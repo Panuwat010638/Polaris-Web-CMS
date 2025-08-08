@@ -8,7 +8,7 @@ import { Event } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Event> = ({ doc }) => {
-  return doc?.name ? `${doc.name} | TF Dance` : 'TF Dance'
+  return doc?.name ? `${doc.name} | Polaris Ink` : 'Polaris Ink'
 }
 
 const generateURL: GenerateURL<Event> = ({ doc }) => {
@@ -23,7 +23,6 @@ export const plugins: Plugin[] = [
     generateTitle,
     generateURL,
     tabbedUI: true,
-   
   }),
   payloadCloudPlugin(),
 ]

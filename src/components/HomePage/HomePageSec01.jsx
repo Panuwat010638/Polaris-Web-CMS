@@ -19,7 +19,7 @@ export default function HomePageSec01({ data }) {
           </div>
           <div className="flex justify-between items-center w-full h-full z-[5] absolute top-0 left-0 bg-black/60"></div>
           {/* Banner */}
-          <div className="flex justify-center items-center w-full h-[600px] lg:h-[860px]  relative">
+          <div className="flex justify-center items-center w-full h-[500px] sm:h-[600px] lg:h-[860px]  relative">
             {/* Content */}
             <div className="flex flex-col justify-center items-center w-full sm:w-[592px] lg:w-full xl:w-[1280px] px-6 xl:px-12 gap-[80px] lg:gap-[120px] relative z-10">
               {/* Header */}
