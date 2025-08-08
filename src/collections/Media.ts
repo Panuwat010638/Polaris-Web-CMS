@@ -113,7 +113,13 @@ async function convertVideoToWebM(inputBuffer: Buffer, originalFilename: string)
     throw new Error('Video conversion not available in serverless environment');
   }
 
-  const tempDir = os.tmpdir()
+  // Early return ป้องกันการทำงานต่อ
+  if (process.env.VERCEL_ENV || process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    throw new Error('Video conversion not supported in Vercel environment');
+  }
+
+  // ใช้ /tmp directory ที่เหมาะสมสำหรับ serverless
+  const tempDir = process.env.VERCEL ? '/tmp' : os.tmpdir()
   const inputPath = path.join(tempDir, `input_${Date.now()}_${originalFilename}`)
   const outputPath = path.join(tempDir, `output_${Date.now()}.webm`)
   
@@ -158,7 +164,14 @@ async function convertVideoToWebM(inputBuffer: Buffer, originalFilename: string)
 
 // Get video metadata - แก้ไขให้ safe สำหรับ development
 async function getVideoMetadata(inputBuffer: Buffer, originalFilename: string): Promise<{ width?: number, height?: number, duration?: number }> {
-  const tempDir = os.tmpdir()
+  // ป้องกันการทำงานใน serverless environment
+  if (process.env.VERCEL || process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV || process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    console.log('🔥 Video metadata extraction not available in serverless environment');
+    return {};
+  }
+
+  // ใช้ /tmp directory ที่เหมาะสมสำหรับ serverless
+  const tempDir = process.env.VERCEL ? '/tmp' : os.tmpdir()
   const inputPath = path.join(tempDir, `probe_${Date.now()}_${originalFilename}`)
   
   try {
@@ -285,33 +298,8 @@ async function uploadToR2(buffer: Buffer, key: string, contentType: string = 'im
   }
 }
 
-// Simple file save function for development only
-async function saveFileLocally(buffer: Buffer, filename: string): Promise<string> {
-  // ใน Vercel/serverless environment ไม่สามารถเขียนไฟล์ได้
-  if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
-    console.log('🔥 Running in serverless environment, cannot save local files');
-    return `/media/${filename}`;
-  }
-
-  try {
-    const mediaDir = path.resolve(dirname, '../../public/media');
-    
-    // สร้าง directory หากไม่มี (เฉพาะ development)
-    if (!fs.existsSync(mediaDir)) {
-      fs.mkdirSync(mediaDir, { recursive: true });
-    }
-    
-    const localPath = path.join(mediaDir, filename);
-    fs.writeFileSync(localPath, buffer);
-    
-    console.log('🔥 File saved locally:', localPath);
-    return `/media/${filename}`;
-  } catch (error) {
-    console.error('🔥 Error saving file locally:', error);
-    // แม้จะ error ก็ return path ไปก่อน
-    return `/media/${filename}`;
-  }
-}
+// ฟังก์ชันนี้ถูกลบออกแล้ว - ไม่เก็บไฟล์ local อีกต่อไป
+// ทุกไฟล์จะถูกอัปโหลดไปยัง R2 เลย
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -389,7 +377,9 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    staticDir: path.resolve(dirname, '../../public/media'),
+    // ไม่ตั้ง staticDir เพื่อไม่ให้เก็บไฟล์ local
+    // ทุกไฟล์จะอัปโหลดไปยัง R2 เลย
+    disableLocalStorage: true,
     focalPoint: true,
   },
   hooks: {
@@ -434,7 +424,7 @@ export const Media: CollectionConfig = {
               const r2Url = await uploadToR2(fileBuffer, r2Key, originalMimeType);
               console.log('🔥 Original file uploaded to R2:', r2Url);
               
-              const localUrl = `/media/${path.basename(r2Key)}`;
+              // ใช้ R2 URL โดยตรง ไม่เก็บไฟล์ local
               
               // ถ้าเป็นรูปภาพให้พยายามดึง metadata
               let metadata: any = {};
@@ -457,7 +447,7 @@ export const Media: CollectionConfig = {
                 originalMimeType,
                 width: metadata.width,
                 height: metadata.height,
-                url: localUrl,
+                url: r2Url, // ใช้ R2 URL โดยตรง
               };
               
               console.log('🔥 Original file upload completed');
@@ -487,8 +477,6 @@ export const Media: CollectionConfig = {
                 
                 console.log('🔥 Image uploaded to R2:', r2Url);
                 
-                const localUrl = `/media/${path.basename(r2Key)}`;
-                
                 const updatedData = {
                   ...data,
                   r2Key,
@@ -498,7 +486,7 @@ export const Media: CollectionConfig = {
                   originalMimeType,
                   width: metadata.width,
                   height: metadata.height,
-                  url: localUrl,
+                  url: r2Url, // ใช้ R2 URL โดยตรง
                 };
                 
                 console.log('🔥 Image processing completed successfully');
@@ -519,8 +507,6 @@ export const Media: CollectionConfig = {
                 const r2Url = await uploadToR2(fileBuffer, r2Key, originalMimeType);
                 console.log('🔥 WebP image uploaded to R2:', r2Url);
                 
-                const localUrl = `/media/${path.basename(r2Key)}`;
-                
                 const updatedData = {
                   ...data,
                   r2Key,
@@ -530,7 +516,7 @@ export const Media: CollectionConfig = {
                   originalMimeType,
                   width: metadata.width,
                   height: metadata.height,
-                  url: localUrl,
+                  url: r2Url, // ใช้ R2 URL โดยตรง
                 };
                 
                 console.log('🔥 WebP image upload completed');
@@ -539,7 +525,10 @@ export const Media: CollectionConfig = {
               
             } else if (isVideoFile(originalMimeType)) {
               
-              if (needsVideoConversion(originalMimeType)) {
+              // ตรวจสอบว่าอยู่ใน serverless environment หรือไม่
+              const isServerless = process.env.VERCEL || process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+              
+              if (needsVideoConversion(originalMimeType) && !isServerless) {
                 console.log('🔥 Processing VIDEO - checking FFmpeg availability...');
                 
                 if (await isSystemFFmpegAvailable()) {
@@ -560,8 +549,6 @@ export const Media: CollectionConfig = {
                   
                   console.log('🔥 Video uploaded to R2:', r2Url);
                   
-                  const localUrl = `/media/${path.basename(r2Key)}`;
-                  
                   const updatedData = {
                     ...data,
                     r2Key,
@@ -572,7 +559,7 @@ export const Media: CollectionConfig = {
                     width: metadata.width,
                     height: metadata.height,
                     duration: metadata.duration,
-                    url: localUrl,
+                    url: r2Url, // ใช้ R2 URL โดยตรง
                   };
                   
                   console.log('🔥 Video processing completed successfully');
@@ -587,8 +574,6 @@ export const Media: CollectionConfig = {
                   
                   console.log('🔥 Original video uploaded to R2:', r2Url);
                   
-                  const localUrl = `/media/${path.basename(r2Key)}`;
-                  
                   const updatedData = {
                     ...data,
                     r2Key,
@@ -596,22 +581,21 @@ export const Media: CollectionConfig = {
                     filesize: fileBuffer.length,
                     mimeType: originalMimeType,
                     originalMimeType,
-                    url: localUrl,
+                    url: r2Url, // ใช้ R2 URL โดยตรง
                   };
                   
                   console.log('🔥 Original video upload completed');
                   return updatedData;
                 }
               } else {
-                console.log('🔥 Video already WebM - uploading original to R2...');
+                // ใน serverless environment หรือไฟล์ที่ไม่ต้องแปลง
+                console.log(isServerless ? '🔥 Serverless environment - uploading original video to R2...' : '🔥 Video already WebM - uploading original to R2...');
                 
                 const videoFilename = `${originalFilename.name}-${timestamp}${originalFilename.ext}`;
                 const r2Key = generateR2Key(uploadedFile.name, 'media', originalFilename.ext.replace('.', ''));
                 
                 const r2Url = await uploadToR2(fileBuffer, r2Key, originalMimeType);
-                console.log('🔥 WebM video uploaded to R2:', r2Url);
-                
-                const localUrl = `/media/${path.basename(r2Key)}`;
+                console.log('🔥 Video uploaded to R2:', r2Url);
                 
                 const updatedData = {
                   ...data,
@@ -620,10 +604,10 @@ export const Media: CollectionConfig = {
                   filesize: fileBuffer.length,
                   mimeType: originalMimeType,
                   originalMimeType,
-                  url: localUrl,
+                  url: r2Url, // ใช้ R2 URL โดยตรง
                 };
                 
-                console.log('🔥 WebM video upload completed');
+                console.log('🔥 Video upload completed');
                 return updatedData;
               }
               
@@ -666,7 +650,6 @@ export const Media: CollectionConfig = {
               const r2Key = generateR2Key(uploadedFile.name, 'media', originalFilename.ext.replace('.', ''));
               
               const r2Url = await uploadToR2(fileBuffer, r2Key, uploadedFile.mimetype);
-              const localUrl = `/media/${path.basename(r2Key)}`;
               
               return {
                 ...data,
@@ -674,7 +657,7 @@ export const Media: CollectionConfig = {
                 filename: filename,
                 filesize: fileBuffer.length,
                 mimeType: uploadedFile.mimetype,
-                url: localUrl,
+                url: r2Url, // ใช้ R2 URL โดยตรง
               };
             } catch (fallbackError) {
               console.error('🔥 Fallback upload also failed:', fallbackError);

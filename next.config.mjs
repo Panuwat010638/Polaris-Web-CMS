@@ -1,7 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : process.env.NEXT_PUBLIC_SERVER_URL ||'https://pub-e4a6adcd791d4feaa33ec3791df554a0.r2.dev'  || 'https://tf-dance-web.vercel.app' 
+  : process.env.NEXT_PUBLIC_SERVER_URL ||'https://pub-e4a6adcd791d4feaa33ec3791df554a0.r2.dev'  || 'https://polaris-web-kappa.vercel.app' 
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
