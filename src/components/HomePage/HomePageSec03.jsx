@@ -142,7 +142,7 @@ export default function HomePageSec03({ data }) {
     }
   }
   return (
-    <section ref={sectionRef} className="bg-transparent overflow-hidden">
+    <section ref={sectionRef} className="bg-transparent overflow-hidden relative z-10">
       <div className="max-w-7xl mx-auto px-6 xl:px-12 py-[44px] sm:py-[80px] lg:py-[100px]">
         <div className="flex flex-col w-full h-full justify-center items-center gap-8 lg:gap-[100px]">
           {/* Header */}

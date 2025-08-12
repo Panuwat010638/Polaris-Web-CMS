@@ -8,7 +8,7 @@ export default function Footer({ data, social }) {
   const segments = useSelectedLayoutSegments()
 
   return (
-    <footer className="bg-[#ECEEED] flex flex-col w-full h-full gap-10 lg:gap-[80px]">
+    <footer className="bg-transparent flex flex-col w-full h-full gap-10 lg:gap-[80px] relative z-10">
       <div className="max-w-7xl mx-auto px-6 xl:px-12 pt-[64px] lg:pt-[100px] xl:pt-[136px]">
         <div className="flex flex-col items-center justify-center w-full">
           {/* Content */}

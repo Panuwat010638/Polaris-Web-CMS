@@ -2,7 +2,7 @@ import React from 'react'
 import RotatingText from '../ShareComponent/RotatingText'
 export default function FooterTextSlide({ data }) {
   return (
-    <section className="bg-black">
+    <section className="bg-black relative z-10">
       <div className="max-w-7xl mx-auto px-6 xl:px-12 py-6">
         <div className="flex flex-col justify-center items-center w-full">
             {/* Content */}

@@ -9,6 +9,9 @@ import HomePageSec05 from '../../components/HomePage/HomePageSec05'
 import HomePageSec06 from '../../components/HomePage/HomePageSec06'
 import HomePageSec07 from '../../components/HomePage/HomePageSec07'
 
+import bgHome01 from '../../../public/assets/Images/BG/bgHome01.webp'
+import bgHome02 from '../../../public/assets/Images/BG/bgHome02.webp'
+
 export const dynamic = 'force-static'
 export const revalidate = 600
 
@@ -33,9 +36,24 @@ export default async function HomePage() {
     <main className="bg-white overflow-hidden">
       <HomePageSec01 data={posts} />
       <HomePageSec02 data={posts} />
-      <HomePageSec03 data={posts} />
-      <HomePageSec04 data={posts} />
-      <HomePageSec05 data={posts} />
+      <div
+        style={{
+          backgroundImage: `url(${bgHome01?.src})`,
+        }}
+        className="w-full bg-contain lg:bg-none bg-top bg-no-repeat"
+      >
+        <HomePageSec03 data={posts} />
+      </div>
+      <div
+        style={{
+          backgroundImage: `url(${bgHome02?.src})`,
+        }}
+        className="w-full bg-cover bg-bottom bg-no-repeat"
+      >
+        <HomePageSec04 data={posts} />
+        <HomePageSec05 data={posts} />
+      </div>
+
       <HomePageSec06 data={posts} />
       <HomePageSec07 data={posts} />
     </main>

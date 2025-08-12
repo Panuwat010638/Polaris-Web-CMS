@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export default function Cta({ data }) {
   return (
-    <section  className="bg-transparent overflow-hidden">
+    <section  className="bg-transparent overflow-hidden relative z-10">
       <div className="max-w-7xl mx-auto px-6 xl:px-12 py-[100px] sm:py-[120px] lg:py-[180px]">
         <div className="flex flex-col w-full h-full justify-center items-center relative">
           {/* Content */}
