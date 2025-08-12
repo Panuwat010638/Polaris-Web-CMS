@@ -1,4 +1,6 @@
+'use client'
 import ConvertGoogleMapIframe from './Convert'
+import { AnimateInView, StaggerContainer, StaggerItem } from '../animations'
 
 export default function ContactPageContent({ data, social }) {
   return (
@@ -8,7 +10,12 @@ export default function ContactPageContent({ data, social }) {
           {/* Content */}
           <div className="flex flex-col justify-center items-start w-full sm:w-[592px] lg:w-full h-full gap-[36px] lg:gap-[64px]">
             {/* Header */}
-            <div className="px-6 xl:px-0 flex items-center w-full gap-6 lg:gap-9">
+            <AnimateInView 
+              className="px-6 xl:px-0 flex items-center w-full gap-6 lg:gap-9"
+              direction="up"
+              delay={0.1}
+              duration={0.8}
+            >
               <h2 className="font-montserrat text-[32px] sm:text-[42px] xl:text-[50px] text-black font-bold italic leading-[100%]">
                 {data?.headerContact}
               </h2>
@@ -34,11 +41,20 @@ export default function ContactPageContent({ data, social }) {
                   strokeLinejoin="round"
                 />
               </svg>
-            </div>
+            </AnimateInView>
+            
             {/* Social */}
-            <div className="px-6 xl:px-0 grid grid-cols-1 lg:grid-cols-3 w-full gap-4 sm:gap-6 lg:gap-0">
-              {/* 1 */}
-              <div className="flex flex-col items-center lg:items-start w-full bg-[#F3F5F7] lg:bg-transparent lg:border-r-[2px] border-black gap-4 sm:gap-6 lg:gap-7 p-6 lg:p-0 lg:pr-[64px]">
+            <StaggerContainer 
+              className="px-6 xl:px-0 grid grid-cols-1 lg:grid-cols-3 w-full gap-4 sm:gap-6 lg:gap-0"
+              delayChildren={0.3}
+              staggerDelay={0.15}
+            >
+              {/* 1 - Office */}
+              <StaggerItem 
+                className="flex flex-col items-center lg:items-start w-full bg-[#F3F5F7] lg:bg-transparent lg:border-r-[2px] border-black gap-4 sm:gap-6 lg:gap-7 p-6 lg:p-0 lg:pr-[64px]"
+                direction="up"
+                distance={30}
+              >
                 <svg
                   className="block lg:hidden"
                   width="32"
@@ -73,9 +89,14 @@ export default function ContactPageContent({ data, social }) {
                 <p className="text-[16px] sm:text-[18px] lg:text-[20px] text-black font-normal leading-[125%] text-center lg:text-start">
                   {data?.location}
                 </p>
-              </div>
-              {/* 2 */}
-              <div className="flex flex-col w-full items-center lg:items-start bg-[#F3F5F7] lg:bg-transparent lg:border-r-[2px] border-black gap-4 sm:gap-6 lg:gap-7 p-6 lg:p-0  lg:px-[48px]">
+              </StaggerItem>
+              
+              {/* 2 - Contact */}
+              <StaggerItem 
+                className="flex flex-col w-full items-center lg:items-start bg-[#F3F5F7] lg:bg-transparent lg:border-r-[2px] border-black gap-4 sm:gap-6 lg:gap-7 p-6 lg:p-0  lg:px-[48px]"
+                direction="up"
+                distance={30}
+              >
                 <svg
                   className="block lg:hidden"
                   width="32"
@@ -117,9 +138,14 @@ export default function ContactPageContent({ data, social }) {
                     </a>
                   ))}
                 </div>
-              </div>
-              {/* 3 */}
-              <div className="flex flex-col w-full items-center lg:items-start bg-[#F3F5F7] lg:bg-transparent gap-4 sm:gap-6 lg:gap-7 lg:pl-[64px] p-6 lg:p-0 ">
+              </StaggerItem>
+              
+              {/* 3 - Social */}
+              <StaggerItem 
+                className="flex flex-col w-full items-center lg:items-start bg-[#F3F5F7] lg:bg-transparent gap-4 sm:gap-6 lg:gap-7 lg:pl-[64px] p-6 lg:p-0"
+                direction="up"
+                distance={30}
+              >
                 <svg
                   className="block lg:hidden"
                   width="32"
@@ -157,7 +183,7 @@ export default function ContactPageContent({ data, social }) {
                   >
                     Instagram
                   </a>
-                  {/* Facebook */}
+                  {/* Line */}
                   <a
                     href={social?.line}
                     target="_blank"
@@ -166,21 +192,33 @@ export default function ContactPageContent({ data, social }) {
                     Line
                   </a>
                 </div>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerContainer>
+            
             {/* Map */}
-            <div className="flex justify-center items-center w-full ">
+            <AnimateInView 
+              className="flex justify-center items-center w-full"
+              direction="up"
+              delay={0.8}
+              duration={0.8}
+            >
               <ConvertGoogleMapIframe
                 className="flex justify-center items-center min-w-max sm:min-w-min w-screen sm:w-full h-[270px] sm:h-[404px]"
                 src={data?.map}
               />
-            </div>
+            </AnimateInView>
+            
             {/* Caption */}
-            <div className="px-6 xl:px-0 flex w-full">
+            <AnimateInView 
+              className="px-6 xl:px-0 flex w-full"
+              direction="up"
+              delay={1.0}
+              duration={0.6}
+            >
               <h2 className="text-[32px] sm:text-[36px] lg:text-[40px] text-black font-semibold leading-[125%] text-center lg:text-start">
                 {data?.caption}
               </h2>
-            </div>
+            </AnimateInView>
           </div>
         </div>
       </div>

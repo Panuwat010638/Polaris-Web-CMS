@@ -1,6 +1,7 @@
 'use client'
 import Media from '../Media/Media'
 import Link from 'next/link'
+import { AnimateInView, StaggerContainer, StaggerItem } from '../animations'
 
 export default function HomePageSec04({ data }) {
   return (
@@ -8,7 +9,11 @@ export default function HomePageSec04({ data }) {
       <div className="max-w-7xl mx-auto px-6 xl:px-12 py-[44px] sm:py-[80px] lg:py-[100px]">
         <div className="flex flex-col w-full h-full justify-center items-center gap-8 lg:gap-12">
           {/* Header */}
-          <div className="flex flex-col items-center w-full sm:w-[592px] lg:w-full gap-3">
+          <AnimateInView 
+            className="flex flex-col items-center w-full sm:w-[592px] lg:w-full gap-3"
+            direction="up"
+            delay={0.1}
+          >
             {/* Top */}
             <div className="flex flex-col lg:flex-row items-center justify-center w-full gap-1 lg:gap-4">
               <h2 className="text-[20px] ss:text-[24px] sm:text-[36px] lg:text-[48px]  text-black font-montserrat font-bold italic text-center whitespace-pre-line leading-[105%]">
@@ -22,13 +27,20 @@ export default function HomePageSec04({ data }) {
             <p className="text-[16px] text-black font-normal leading-[125%] text-center">
               {data?.ActionDetail}
             </p>
-          </div>
+          </AnimateInView>
+          
           {/* Content */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 w-full sm:w-[592px] lg:w-full h-full gap-4">
+          <StaggerContainer 
+            className="grid grid-cols-2 lg:grid-cols-4 w-full sm:w-[592px] lg:w-full h-full gap-4"
+            delayChildren={0.3}
+            staggerDelay={0.15}
+          >
             {data?.listBackground?.map((item, index) => (
-              <article
+              <StaggerItem
                 key={index + item?.Header}
                 className={`${index <= 1 ? ' col-span-2' : ' col-span-1'} flex flex-col items-center w-full gap-4`}
+                direction="up"
+                distance={40}
               >
                 <div className="w-full h-full">
                   <Media
@@ -43,11 +55,16 @@ export default function HomePageSec04({ data }) {
                 </div>
 
                 <h3 className="text-[16px] text-black font-bold leading-[125%]">{item?.Header}</h3>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
+          
           {/* Button */}
-          <div className="flex justify-center items-center">
+          <AnimateInView 
+            className="flex justify-center items-center"
+            direction="up"
+            delay={0.6}
+          >
             <Link
               href={data?.ActionButton?.url}
               className="flex justify-center items-center px-6 lg:px-8 gap-1 h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%]"
@@ -66,7 +83,7 @@ export default function HomePageSec04({ data }) {
                 />
               </svg>
             </Link>
-          </div>
+          </AnimateInView>
         </div>
       </div>
     </section>

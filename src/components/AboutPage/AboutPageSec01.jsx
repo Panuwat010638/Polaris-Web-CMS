@@ -1,3 +1,6 @@
+'use client'
+import { AnimateInView } from '../animations'
+
 export default function AboutPageSec01({ data }) {
   return (
     <section className="bg-transparent">
@@ -6,7 +9,12 @@ export default function AboutPageSec01({ data }) {
           {/* Content */}
           <div className="flex flex-col w-full sm:w-[592px] lg:w-full justify-center items-center gap-9 lg:gap-12">
             {/* Header */}
-            <div className="flex flex-col w-full items-center justify-center gap-2 sm:gap-6 ">
+            <AnimateInView 
+              className="flex flex-col w-full items-center justify-center gap-2 sm:gap-6"
+              direction="up"
+              delay={0.1}
+              duration={0.8}
+            >
               <h1 className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-medium leading-[111%] whitespace-pre-line text-center uppercase">
                 {data?.HeaderTop}
               </h1>
@@ -18,12 +26,18 @@ export default function AboutPageSec01({ data }) {
                   {data?.HeaderHighlight}
                 </span>
               </div>
-            </div>
+            </AnimateInView>
 
             {/* Detail */}
-            <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] lg:whitespace-pre-line text-center">
-              {data?.Detail}
-            </p>
+            <AnimateInView 
+              direction="up"
+              delay={0.4}
+              duration={0.6}
+            >
+              <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] lg:whitespace-pre-line text-center">
+                {data?.Detail}
+              </p>
+            </AnimateInView>
           </div>
         </div>
       </div>

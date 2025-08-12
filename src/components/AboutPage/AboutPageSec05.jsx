@@ -1,5 +1,7 @@
 'use client'
 import Media from '../Media/Media'
+import { AnimateInView } from '../animations'
+
 export default function AboutPageSec05({ data }) {
   return (
     <section className="bg-transparent">
@@ -8,16 +10,27 @@ export default function AboutPageSec05({ data }) {
           {/* Content */}
           <div className="flex flex-col w-full sm:w-[592px] lg:w-full gap-8 sm:gap-12 lg:gap-[64px] xl:gap-[72px]">
             {/* Header */}
-            <div className="flex flex-col justify-center w-full gap-8 lg:gap-12">
+            <AnimateInView 
+              className="flex flex-col justify-center w-full gap-8 lg:gap-12"
+              direction="up"
+              delay={0.1}
+              duration={0.8}
+            >
               <h2 className="font-montserrat text-[36px] sm:text-[48px] lg:text-[60px] text-black font-bold italic uppercase tracking-wide whitespace-pre-line leading-[100%]">
                 {data?.BackgroundHeader}
               </h2>
               <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] xl:whitespace-pre-line">
                 {data?.BackgroundDetail}
               </p>
-            </div>
+            </AnimateInView>
+            
             {/* Video */}
-            <div className="flex justify-center items-center w-full sm:w-[592px] lg:w-full  gap-5">
+            <AnimateInView 
+              className="flex justify-center items-center w-full sm:w-[592px] lg:w-full gap-5"
+              direction="up"
+              delay={0.4}
+              duration={0.8}
+            >
               <Media
                 src={data?.BackgroundImag}
                 mute={true}
@@ -26,7 +39,7 @@ export default function AboutPageSec05({ data }) {
                 imageClassname={'w-full h-full object-cover object-center'}
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />
-            </div>
+            </AnimateInView>
           </div>
         </div>
       </div>

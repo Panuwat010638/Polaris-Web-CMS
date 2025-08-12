@@ -1,6 +1,7 @@
 'use client'
 import Media from '../Media/Media'
 import Link from 'next/link'
+import { AnimateInView, StaggerContainer, StaggerItem } from '../animations'
 
 export default function HomePageSec01({ data }) {
   return (
@@ -23,21 +24,33 @@ export default function HomePageSec01({ data }) {
             {/* Content */}
             <div className="flex flex-col justify-center items-center w-full sm:w-[592px] lg:w-full xl:w-[1280px] px-6 xl:px-12 gap-[80px] lg:gap-[120px] relative z-10">
               {/* Header */}
-              <div className="flex flex-col items-center justify-center w-full gap-8 lg:gap-9">
-                <div className="flex flex-col items-center justify-center w-full sm:gap-4">
+              <StaggerContainer 
+                className="flex flex-col items-center justify-center w-full gap-8 lg:gap-9"
+                delayChildren={0.2}
+                staggerDelay={0.2}
+              >
+                <StaggerItem className="flex flex-col items-center justify-center w-full sm:gap-4">
                   <h2 className="font-montserrat text-[30px] sm:text-[56px] lg:text-[78px] text-white text-center font-normal leading-[100%] uppercase whitespace-pre-line sm:whitespace-normal">
                     {data?.HeaderBannerTop}
                   </h2>
                   <h2 className="font-montserrat text-[36px] xs:text-[40px] sm:text-[60px] lg:text-[80px] text-white text-center font-bold italic leading-[100%] uppercase">
                     {data?.HeaderBannerBottom}
                   </h2>
-                </div>
-                <p className="text-[14px] sm:text-[16px] text-white/80 font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
-                  {data?.detailBanner}
-                </p>
-              </div>
+                </StaggerItem>
+                <StaggerItem>
+                  <p className="text-[14px] sm:text-[16px] text-white/80 font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
+                    {data?.detailBanner}
+                  </p>
+                </StaggerItem>
+              </StaggerContainer>
+              
               {/* Button */}
-              <div className="grid grid-cols-2 sm:flex justify-center items-center gap-2 sm:gap-6 w-full">
+              <AnimateInView 
+                className="grid grid-cols-2 sm:flex justify-center items-center gap-2 sm:gap-6 w-full"
+                delay={0.6}
+                direction="up"
+                distance={30}
+              >
                 {/* L */}
                 <div className="flex justify-center w-full sm:w-auto">
                   <div className="flex justify-center items-center gra-bg p-[1px] rounded-full">
@@ -61,7 +74,7 @@ export default function HomePageSec01({ data }) {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </AnimateInView>
             </div>
           </div>
         </div>

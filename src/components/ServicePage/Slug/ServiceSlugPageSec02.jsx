@@ -1,6 +1,8 @@
 'use client'
 import { Image } from '@heroui/react'
 import Media from '../../Media/Media'
+import { AnimateInView } from '../../animations'
+
 export default function ServiceSlugPageSec02({ data }) {
   return (
     <section className="bg-transparent">
@@ -9,7 +11,12 @@ export default function ServiceSlugPageSec02({ data }) {
           {/* Content */}
           <div className="flex flex-col justify-center w-full sm:w-[592px] lg:w-full gap-8 sm:gap-10 lg:gap-[100px] xl:gap-[120px]">
             {/* Top */}
-            <div className="flex flex-col w-full gap-8 lg:gap-10">
+            <AnimateInView 
+              className="flex flex-col w-full gap-8 lg:gap-10"
+              direction="up"
+              delay={0.1}
+              duration={0.8}
+            >
               <div className="flex items-center w-full">
                 {/* Number */}
                 <div className="flex justify-center items-center lg:w-[120px]">
@@ -27,18 +34,31 @@ export default function ServiceSlugPageSec02({ data }) {
                   {data?.serviceTagline}
                 </p>
               </div>
-            </div>
+            </AnimateInView>
+            
             {/* Bottom */}
             <div className="flex flex-col lg:flex-row justify-between items-center w-full gap-8 lg:gap-0">
-              <Media
-                src={data?.mainDetail?.mainMedia}
-                mute={true}
-                mainClassname={'flex justify-center items-center w-screen sm:w-full lg:w-[436px] h-full'}
-                videoClassname={'flex justify-center items-center w-full h-full'}
-                imageClassname={'w-full h-full object-contain object-center'}
-                heroUiClassname={'w-full h-full object-contain object-center'}
-              />
-              <div className="flex justify-center items-center w-full lg:w-[calc(100%-436px)] h-full">
+              <AnimateInView 
+                direction="left"
+                delay={0.4}
+                duration={0.8}
+              >
+                <Media
+                  src={data?.mainDetail?.mainMedia}
+                  mute={true}
+                  mainClassname={'flex justify-center items-center w-screen sm:w-full lg:w-[436px] h-full'}
+                  videoClassname={'flex justify-center items-center w-full h-full'}
+                  imageClassname={'w-full h-full object-contain object-center'}
+                  heroUiClassname={'w-full h-full object-contain object-center'}
+                />
+              </AnimateInView>
+              
+              <AnimateInView 
+                className="flex justify-center items-center w-full lg:w-[calc(100%-436px)] h-full"
+                direction="right"
+                delay={0.6}
+                duration={0.8}
+              >
                 {/* Text */}
                 <div className="flex flex-col justify-center w-full lg:w-[320px] h-fit gap-2">
                   <h2 className="font-montserrat text-[20px] text-[#1F0812] leading-[150%] font-medium">
@@ -48,7 +68,7 @@ export default function ServiceSlugPageSec02({ data }) {
                     {data?.mainDetail?.detail}
                   </h2>
                 </div>
-              </div>
+              </AnimateInView>
             </div>
           </div>
         </div>

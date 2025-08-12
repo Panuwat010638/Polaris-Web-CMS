@@ -1,5 +1,6 @@
 'use client'
 import { Image } from '@heroui/image'
+import { AnimateInView, StaggerContainer, StaggerItem } from '../animations'
 
 export default function HomePageSec02({ data }) {
   return (
@@ -9,17 +10,29 @@ export default function HomePageSec02({ data }) {
           {/* Content */}
           <div className="flex flex-col items-center justify-center w-full h-full gap-6 sm:gap-10 lg:gap-[46px]">
             {/* Header */}
-            <div className="flex justify-center items-center w-full">
+            <AnimateInView 
+              className="flex justify-center items-center w-full"
+              direction="up"
+              delay={0.1}
+            >
               <h2 className="text-[20px] ss:text-[24px] sm:text-[36px] lg:text-[48px] text-white font-montserrat font-medium text-center whitespace-pre-line leading-[105%]">
                 {data?.mainEntityHeader}
                 <span className="text-[#C30EFF]">{data?.mainEntityHeaderHightlight}</span>
                 {data?.mainEntityHeaderBack}
               </h2>
-            </div>
+            </AnimateInView>
+            
             {/* Desktop */}
-            <div className="hidden lg:grid  lg:grid-cols-4 w-full  gap-3 lg:gap-6">
+            <StaggerContainer 
+              className="hidden lg:grid lg:grid-cols-4 w-full gap-3 lg:gap-6"
+              delayChildren={0.3}
+              staggerDelay={0.15}
+            >
               {/* 1 */}
-              <div className="flex flex-col items-end justify-end col-span-1 w-full h-full gap-6 pb-[140px]">
+              <StaggerItem 
+                className="flex flex-col items-end justify-end col-span-1 w-full h-full gap-6 pb-[140px]"
+                direction="left"
+              >
                 {/* T */}
                 <div className="flex flex-col bg-white w-full p-9 rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] whitespace-pre-line">
@@ -38,9 +51,13 @@ export default function HomePageSec02({ data }) {
                     {data?.mainEntityList[1]?.detail}
                   </p>
                 </div>
-              </div>
+              </StaggerItem>
+              
               {/* 2 */}
-              <div className="flex flex-col items-end col-span-2 w-full h-full gap-6 pt-[50px]">
+              <StaggerItem 
+                className="flex flex-col items-end col-span-2 w-full h-full gap-6 pt-[50px]"
+                direction="up"
+              >
                 {/* T */}
                 <div className="flex justify-center w-full shadow-box-or">
                   <Image
@@ -64,9 +81,13 @@ export default function HomePageSec02({ data }) {
                     </h3>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
+              
               {/* 3 */}
-              <div className="flex flex-col col-span-1 w-full h-full gap-6">
+              <StaggerItem 
+                className="flex flex-col col-span-1 w-full h-full gap-6"
+                direction="right"
+              >
                 {/* T */}
                 <div className="flex flex-col justify-center items-center bg-white w-[227px] h-[227px] p-[18px] rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
@@ -82,38 +103,44 @@ export default function HomePageSec02({ data }) {
                     {data?.mainEntityList[4]?.detail}
                   </p>
                 </div>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerContainer>
+            
             {/* Mobile */}
-            <div className="grid lg:hidden grid-cols-2 w-full sm:w-[592px] gap-3 sm:gap-4">
+            <StaggerContainer 
+              className="grid lg:hidden grid-cols-2 w-full sm:w-[592px] gap-3 sm:gap-4"
+              delayChildren={0.3}
+              staggerDelay={0.2}
+            >
               {/* 1 */}
-              <div className="flex flex-col  w-full h-full gap-4">
+              <StaggerItem className="flex flex-col w-full h-full gap-4">
                 {/* T */}
                 <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
-                  <h3 className="text-[14px] text-black font-semibold leading-[120%]  whitespace-pre-line">
+                  <h3 className="text-[14px] text-black font-semibold leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[0]?.title}
                   </h3>
-                  <p className="text-[12px] text-black font-normal leading-[120%]  whitespace-pre-line">
+                  <p className="text-[12px] text-black font-normal leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[0]?.detail}
                   </p>
                 </div>
                 <div className="flex flex-col justify-center items-center bg-white p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
-                  <h3 className="text-[14px] text-black font-semibold leading-[120%]  text-center whitespace-pre-line">
+                  <h3 className="text-[14px] text-black font-semibold leading-[120%] text-center whitespace-pre-line">
                     {data?.mainEntityList[3]?.title}
                   </h3>
                 </div>
                 {/* B */}
                 <div className="flex flex-col bg-white p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
-                  <h3 className="text-[14px] text-black font-semibold leading-[120%]  whitespace-pre-line">
+                  <h3 className="text-[14px] text-black font-semibold leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[1]?.title}
                   </h3>
                   <p className="text-[12px] text-black font-normal leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[1]?.detail}
                   </p>
                 </div>
-              </div>
+              </StaggerItem>
+              
               {/* 2 */}
-              <div className="flex flex-col w-full h-full gap-4">
+              <StaggerItem className="flex flex-col w-full h-full gap-4">
                 <div className="flex justify-end items-center">
                   <div className="flex flex-col justify-center items-center bg-white w-full p-[18px] rounded-[14px] gap-4">
                     <h3 className="text-[14px] text-black font-semibold leading-[120%] text-center whitespace-pre-line">
@@ -137,7 +164,6 @@ export default function HomePageSec02({ data }) {
                   />
                 </div>
                 {/* B */}
-       
                 <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
                   <h3 className="text-[14px] text-black font-semibold leading-[120%]">
                     {data?.mainEntityList[4]?.title}
@@ -146,8 +172,8 @@ export default function HomePageSec02({ data }) {
                     {data?.mainEntityList[4]?.detail}
                   </p>
                 </div>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerContainer>
           </div>
         </div>
       </div>

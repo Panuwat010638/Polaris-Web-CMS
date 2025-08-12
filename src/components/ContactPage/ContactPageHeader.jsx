@@ -1,4 +1,6 @@
+'use client'
 import React from 'react'
+import { AnimateInView } from '../animations'
 
 export default function ContactPageHeader({ data }) {
   return (
@@ -8,16 +10,29 @@ export default function ContactPageHeader({ data }) {
           {/* Content */}
           <div className="flex flex-col w-full sm:w-[592px] lg:w-full justify-center items-center gap-9 lg:gap-12">
             {/* Header */}
-            <h1 className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-normal leading-[111%] whitespace-pre-line text-center uppercase">
-              {data?.HeaderTop + '\n'}
-              <span className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-bold italic leading-[111%] text-center uppercase">
-                {data?.HeaderBottom}
-              </span>
-            </h1>
+            <AnimateInView 
+              direction="up"
+              delay={0.1}
+              duration={0.8}
+            >
+              <h1 className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-normal leading-[111%] whitespace-pre-line text-center uppercase">
+                {data?.HeaderTop + '\n'}
+                <span className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-bold italic leading-[111%] text-center uppercase">
+                  {data?.HeaderBottom}
+                </span>
+              </h1>
+            </AnimateInView>
+            
             {/* Detail */}
-            <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] lg:whitespace-pre-line">
-              {data?.Detail}
-            </p>
+            <AnimateInView 
+              direction="up"
+              delay={0.4}
+              duration={0.6}
+            >
+              <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] lg:whitespace-pre-line">
+                {data?.Detail}
+              </p>
+            </AnimateInView>
           </div>
         </div>
       </div>
