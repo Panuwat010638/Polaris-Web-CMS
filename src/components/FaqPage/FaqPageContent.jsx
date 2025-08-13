@@ -132,7 +132,7 @@ export default function FaqPageContent({ data }) {
                       }`}
                     >
                       <div className="flex flex-col gap-3 mt-4">
-                        <p className="text-[14px] text-[#1E1E1E] font-normal leading-[150%] whitespace-pre-line">
+                        <p className="text-[14px] text-[#53686A] font-light leading-[150%] whitespace-pre-line">
                           {item.detail}
                         </p>
                       </div>
