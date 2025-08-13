@@ -44,7 +44,7 @@ export default function ServiceSlugPageSec05({ data }) {
                 distance={30}
               >
                 <h2 className="font-montserrat text-[18px] lg:text-[20px] text-[#1F0812] leading-[150%] font-semibold">
-                  {'Key Highlights'}
+                  {'Ideal For'}
                 </h2>
                 <ul className="flex flex-col w-full gap-1 list-disc pl-6">
                   {data?.IdealFor?.map((item, index) => (
