@@ -31,7 +31,7 @@ export default function AboutPageSec04({ data }) {
             
             {/* Slide Image */}
             <StaggerContainer 
-              className="flex lg:grid lg:grid-cols-3 w-full lg:w-[770px] gap-5 overflow-x-scroll lg:overflow-x-visible snap-x lg:snap-none scrollbar-hide snap-mandatory"
+              className="flex lg:grid lg:grid-cols-4 w-full  gap-5 overflow-x-scroll lg:overflow-x-visible snap-x lg:snap-none scrollbar-hide snap-mandatory"
               delayChildren={0.4}
               staggerDelay={0.15}
             >
