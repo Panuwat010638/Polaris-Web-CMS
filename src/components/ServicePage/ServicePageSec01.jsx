@@ -32,12 +32,12 @@ export default function ServicePageSec01({ data }) {
             />
             
             {/* Header */}
-            <h1 className="font-montserrat text-[36px] sm:text-[52px] lg:text-[64px] text-black font-medium leading-[111%] whitespace-pre-line  uppercase">
+            <h1 className="text-[36px] sm:text-[52px] lg:text-[64px] text-black font-medium leading-[111%] whitespace-pre-line  uppercase">
               {data?.HeaderTop + '\n'}
-              <span className="font-montserrat text-[36px] sm:text-[52px] lg:text-[64px] text-black font-bold italic leading-[111%] uppercase">
+              <span className=" text-[36px] sm:text-[52px] lg:text-[64px] text-black font-bold italic leading-[111%] uppercase">
                 {data?.HeaderBottom + ' '}
                 <span
-                  className="font-montserrat text-[36px] sm:text-[52px] lg:text-[64px] text-transparent font-bold italic leading-[111%] uppercase
+                  className=" text-[36px] sm:text-[52px] lg:text-[64px] text-transparent font-bold italic leading-[111%] uppercase
                 inline bg-clip-text bg-gradient-to-br from-[#e29eff] from-[40%] to-[#00FDBB]"
                 >
                   {data?.HeaderHighlight}

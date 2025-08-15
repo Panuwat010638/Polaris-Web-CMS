@@ -45,7 +45,7 @@ export default function Footer({ data, social }) {
             <div className="grid grid-cols-2 w-full gap-6 sm:gap-8">
               {/* 1 */}
               <div className="flex flex-col w-full h-full gap-3 sm:gap-4 lg:gap-5">
-                <h2 className="text-[16px] lg:text-[24px] text-black font-normal leading-[125%]">
+                <h2 className="text-[16px] lg:text-[24px] text-black font-medium leading-[125%]">
                   CONTACT
                 </h2>
                 <div className="flex flex-col gap-2">
@@ -73,7 +73,7 @@ export default function Footer({ data, social }) {
               </div>
               {/* 2 */}
               <div className="flex flex-col w-full h-full gap-3 sm:gap-4 lg:gap-5">
-                <h2 className="text-[16px] lg:text-[24px] text-black font-normal leading-[125%]">
+                <h2 className="text-[16px] lg:text-[24px] text-black font-medium leading-[125%]">
                   OFFICE
                 </h2>
                 <p className="text-[12px] text-black font-normal leading-[125%]">
@@ -82,7 +82,7 @@ export default function Footer({ data, social }) {
               </div>
               {/* 3 */}
               <div className="flex flex-col w-full h-full gap-3 sm:gap-4 lg:gap-5">
-                <h2 className="text-[16px] lg:text-[24px] text-black font-normal leading-[125%]">
+                <h2 className="text-[16px] lg:text-[24px] text-black font-medium leading-[125%]">
                   SITE
                 </h2>
                 <div className="flex flex-col gap-2">
@@ -99,7 +99,7 @@ export default function Footer({ data, social }) {
               </div>
               {/* 4 */}
               <div className="flex flex-col w-full h-full gap-3 sm:gap-4 lg:gap-5">
-                <h2 className="text-[16px] lg:text-[24px] text-black font-normal leading-[125%]">
+                <h2 className="text-[16px] lg:text-[24px] text-black font-medium leading-[125%]">
                   SOCIAL
                 </h2>
                 <div className="flex flex-col gap-2">

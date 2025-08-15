@@ -760,6 +760,10 @@ export interface HomePage {
     id?: string | null;
   }[];
   FrontierHeader: string;
+  ButtonFrontier: {
+    title: string;
+    url: string;
+  };
   FrontierDetail: string;
   FrontierList: {
     media: string | Media;
@@ -1118,6 +1122,12 @@ export interface HomePageSelect<T extends boolean = true> {
         id?: T;
       };
   FrontierHeader?: T;
+  ButtonFrontier?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+      };
   FrontierDetail?: T;
   FrontierList?:
     | T

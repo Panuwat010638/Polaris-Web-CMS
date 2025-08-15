@@ -160,6 +160,26 @@ export const HomePage: GlobalConfig = {
               required: true,
             },
             {
+              name: 'ButtonFrontier',
+              type: 'group',
+              label: 'Button',
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  required: true,
+
+                  label: 'Button Title',
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  required: true,
+                  label: 'Button Url',
+                },
+              ],
+            },
+            {
               name: 'FrontierDetail',
               type: 'textarea',
 

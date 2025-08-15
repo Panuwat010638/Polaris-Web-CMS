@@ -24,7 +24,7 @@ export default function AboutPageSec04({ data }) {
               <h2 className=" text-[36px] sm:text-[48px] lg:text-[60px] text-black font-semibold whitespace-pre-line leading-[100%]">
                 {data?.OrganizationHeader}
               </h2>
-              <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] xl:whitespace-pre-line">
+              <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%]">
                 {data?.OrganizationDetail}
               </p>
             </AnimateInView>

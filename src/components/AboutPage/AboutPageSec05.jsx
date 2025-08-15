@@ -16,7 +16,7 @@ export default function AboutPageSec05({ data }) {
               delay={0.1}
               duration={0.8}
             >
-              <h2 className="font-montserrat text-[36px] sm:text-[48px] lg:text-[60px] text-black font-bold italic uppercase tracking-wide whitespace-pre-line leading-[100%]">
+              <h2 className="font-montserrat text-[36px] sm:text-[48px] lg:text-[60px] text-black font-bold italic uppercase tracking-wider whitespace-pre-line leading-[100%]">
                 {data?.BackgroundHeader}
               </h2>
               <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] xl:whitespace-pre-line">

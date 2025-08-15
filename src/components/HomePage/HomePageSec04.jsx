@@ -67,7 +67,7 @@ export default function HomePageSec04({ data }) {
           >
             <Link
               href={data?.ActionButton?.url}
-              className="flex justify-center items-center px-6 lg:px-8 gap-1 h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%]"
+              className="flex justify-center items-center px-6 lg:px-8 gap-1 h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%] hover:bg-black hover:text-white transition-all duration-300"
             >
               {data?.ActionButton?.title}
               <svg
@@ -79,7 +79,7 @@ export default function HomePageSec04({ data }) {
               >
                 <path
                   d="M0.974853 8.9474L0.974854 6.99777L24.2129 6.99835L18.7152 1.50071L20.0943 0.121645L27.9457 7.97301L20.1002 15.8184L18.7154 14.4336L24.2071 8.94188L0.974853 8.9474Z"
-                  fill="black"
+                  fill="currentColor"
                 />
               </svg>
             </Link>

@@ -15,7 +15,7 @@ export default function AboutPageSec01({ data }) {
               delay={0.1}
               duration={0.8}
             >
-              <h1 className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-medium leading-[111%] whitespace-pre-line text-center uppercase">
+              <h1 className="font-montserrat text-[48px] sm:text-[72px] lg:text-[90px] text-black font-normal leading-[111%] whitespace-pre-line text-center uppercase">
                 {data?.HeaderTop}
               </h1>
               <div className="flex flex-col lg:flex-row justify-center items-center gap-2 w-full">

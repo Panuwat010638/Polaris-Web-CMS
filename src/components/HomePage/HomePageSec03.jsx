@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, useInView, PanInfo } from 'framer-motion'
 import Media from '../Media/Media'
 import Link from 'next/link'
+import { AnimateInView } from '../animations'
 
 const ChevronLeftIcon = ({ className }) => (
   <svg
@@ -304,6 +305,26 @@ export default function HomePageSec03({ data }) {
               </button>
             </div>
           </div>
+          <AnimateInView className="flex justify-center items-center" direction="up" delay={0.6}>
+            <Link
+              href={data?.ButtonFrontier?.url}
+              className="flex justify-center items-center px-6 lg:px-8 gap-1 h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%] hover:bg-black hover:text-white transition-all duration-300"
+            >
+              {data?.ButtonFrontier?.title}
+              <svg
+                width="28"
+                height="16"
+                viewBox="0 0 28 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0.974853 8.9474L0.974854 6.99777L24.2129 6.99835L18.7152 1.50071L20.0943 0.121645L27.9457 7.97301L20.1002 15.8184L18.7154 14.4336L24.2071 8.94188L0.974853 8.9474Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </Link>
+          </AnimateInView>
         </div>
       </div>
     </section>
@@ -337,30 +358,27 @@ function Card({ card, index, activeIndex, totalCards }) {
       animate={animate}
       initial={false}
     >
-
-        <Media
-          src={card?.media}
-          mute={true}
-          mainClassname={`flex justify-center items-center w-full h-[240px] sm:h-[320px] overflow-hidden`}
-          videoClassname={'w-full h-full object-cover'}
-          imageClassname={'w-full h-full object-cover object-center'}
-          heroUiClassname={'w-full h-full object-cover object-center'}
-        />
-        <div className="flex flex-col justify-center items-center w-full p-4 gap-3">
-          <p className="font-montserrat text-[12px] text-black font-normal leading-[120%] text-center">
-            {card?.detail}
-          </p>
-          <div className="flex justify-center items-center w-full">
-            <Link
-              href={'#'}
-              className="flex justify-center items-center text-center w-full h-[40px] bg-button-3  rounded-full text-[12px] font-normal text-white leading-[100%]"
-            >
-              {card?.title}
-         
-            </Link>
-          </div>
+      <Media
+        src={card?.media}
+        mute={true}
+        mainClassname={`flex justify-center items-center w-full h-[240px] sm:h-[320px] overflow-hidden`}
+        videoClassname={'w-full h-full object-cover'}
+        imageClassname={'w-full h-full object-cover object-center'}
+        heroUiClassname={'w-full h-full object-cover object-center'}
+      />
+      <div className="flex flex-col justify-center items-center w-full p-4 gap-3">
+        <p className="font-montserrat text-[12px] text-black font-normal leading-[120%] text-center">
+          {card?.detail}
+        </p>
+        <div className="flex justify-center items-center w-full">
+          <Link
+            href={'#'}
+            className="flex justify-center items-center text-center w-full h-[40px] bg-button-3  rounded-full text-[12px] font-normal text-white leading-[100%]"
+          >
+            {card?.title}
+          </Link>
         </div>
-     
+      </div>
     </motion.div>
   )
 }

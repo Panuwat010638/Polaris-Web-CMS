@@ -13,7 +13,7 @@ export default function Cta({ data }) {
               <h2 className="font-montserrat text-[32px] sm:text-[42px] lg:text-[69px] text-black font-bold italic leading-[125%] text-center">
                 {data?.header}
               </h2>
-              <p className="font-montserrat text-[16px] sm:text-[20px]lg:text-[24px] text-black font-medium leading-[125%] text-center lg:whitespace-pre-line">
+              <p className="font-montserrat text-[16px] sm:text-[20px] lg:text-[24px] text-black font-medium leading-[125%] text-center lg:whitespace-pre-line">
                 {data?.detail}
               </p>
             </div>

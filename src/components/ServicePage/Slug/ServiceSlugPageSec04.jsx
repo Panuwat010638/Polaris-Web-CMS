@@ -18,7 +18,7 @@ export default function ServiceSlugPageSec04({data}) {
                 <h2 className='font-montserrat text-[32px] sm:text-[36px] lg:text-[40px] text-black font-semibold leading-[125%] text-center lg:text-start'>
                     {data?.header}
                 </h2>
-                <p className='text-[16px] text-[#1F0812] font-normal leading-[150%]'>
+                <p className='font-montserrat text-[16px] text-[#1F0812] font-normal leading-[150%]'>
                     {data?.description}
                 </p>
             </AnimateInView>

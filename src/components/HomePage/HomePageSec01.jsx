@@ -38,7 +38,7 @@ export default function HomePageSec01({ data }) {
                   </h2>
                 </StaggerItem>
                 <StaggerItem>
-                  <p className="text-[14px] sm:text-[16px] text-white/80 font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
+                  <p className="text-[14px] sm:text-[16px] text-white font-light leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
                     {data?.detailBanner}
                   </p>
                 </StaggerItem>

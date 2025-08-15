@@ -95,6 +95,7 @@ export default function ServiceSlugPageSec05({ data }) {
                 <svg
                   width="28"
                   height="16"
+                  className="ml-[10px]"
                   viewBox="0 0 28 16"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"

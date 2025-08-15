@@ -34,7 +34,7 @@ export default function HomePageSec02({ data }) {
                 direction="left"
               >
                 {/* T */}
-                <div className="flex flex-col bg-white w-full p-9 rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white w-full p-9 rounded-[14px] gap-6 shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] whitespace-pre-line">
                     {data?.mainEntityList[0]?.title}
                   </h3>
@@ -43,7 +43,7 @@ export default function HomePageSec02({ data }) {
                   </p>
                 </div>
                 {/* B */}
-                <div className="flex flex-col bg-white w-[220px] p-[18px] rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white w-[220px] p-[18px] rounded-[14px] gap-6 shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] whitespace-pre-line">
                     {data?.mainEntityList[1]?.title}
                   </h3>
@@ -59,7 +59,7 @@ export default function HomePageSec02({ data }) {
                 direction="up"
               >
                 {/* T */}
-                <div className="flex justify-center w-full shadow-box-or">
+                <div className="flex justify-center w-full shadow-box-or transition-all duration-500">
                   <Image
                     quality={100}
                     className="object-contain object-center w-full h-full rounded-[14px]"
@@ -75,7 +75,7 @@ export default function HomePageSec02({ data }) {
                 </div>
                 {/* B */}
                 <div className="flex justify-end items-center pr-6">
-                  <div className="flex flex-col justify-center items-center bg-white w-[227px] h-[227px] p-[18px] rounded-[14px] gap-6">
+                  <div className="flex flex-col justify-center items-center bg-white w-[227px] h-[227px] p-[18px] rounded-[14px] gap-6 shadow-box-or transition-all duration-500">
                     <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
                       {data?.mainEntityList[2]?.title}
                     </h3>
@@ -89,13 +89,13 @@ export default function HomePageSec02({ data }) {
                 direction="right"
               >
                 {/* T */}
-                <div className="flex flex-col justify-center items-center bg-white w-[227px] h-[227px] p-[18px] rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col justify-center items-center bg-white w-[227px] h-[227px] p-[18px] rounded-[14px] gap-6 shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%] text-center whitespace-pre-line">
                     {data?.mainEntityList[3]?.title}
                   </h3>
                 </div>
                 {/* B */}
-                <div className="flex flex-col bg-white w-full p-9 rounded-[14px] gap-6 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white w-full p-9 rounded-[14px] gap-6 shadow-box-or transition-all duration-500">
                   <h3 className="text-[16px] text-black font-normal leading-[120%] sm:leading-[150%]">
                     {data?.mainEntityList[4]?.title}
                   </h3>
@@ -115,7 +115,7 @@ export default function HomePageSec02({ data }) {
               {/* 1 */}
               <StaggerItem className="flex flex-col w-full h-full gap-4">
                 {/* T */}
-                <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 shadow-box-or transition-all duration-500">
                   <h3 className="text-[14px] text-black font-semibold leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[0]?.title}
                   </h3>
@@ -123,13 +123,13 @@ export default function HomePageSec02({ data }) {
                     {data?.mainEntityList[0]?.detail}
                   </p>
                 </div>
-                <div className="flex flex-col justify-center items-center bg-white p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col justify-center items-center bg-white p-[18px] rounded-[14px] gap-4 shadow-box-or transition-all duration-500">
                   <h3 className="text-[14px] text-black font-semibold leading-[120%] text-center whitespace-pre-line">
                     {data?.mainEntityList[3]?.title}
                   </h3>
                 </div>
                 {/* B */}
-                <div className="flex flex-col bg-white p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white p-[18px] rounded-[14px] gap-4 shadow-box-or transition-all duration-500">
                   <h3 className="text-[14px] text-black font-semibold leading-[120%] whitespace-pre-line">
                     {data?.mainEntityList[1]?.title}
                   </h3>
@@ -164,7 +164,7 @@ export default function HomePageSec02({ data }) {
                   />
                 </div>
                 {/* B */}
-                <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 hover:shadow-box-or transition-all duration-500">
+                <div className="flex flex-col bg-white w-full p-[18px] rounded-[14px] gap-4 shadow-box-or transition-all duration-500">
                   <h3 className="text-[14px] text-black font-semibold leading-[120%]">
                     {data?.mainEntityList[4]?.title}
                   </h3>

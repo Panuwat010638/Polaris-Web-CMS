@@ -22,7 +22,7 @@ export default function ShopeeVideo({ between, right, left }) {
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />
               <div className="flex flex-col items-center w-full gap-4">
-                <p className="text-[16px] text-[#1F0812] font-normal leading-[150%]">
+                <p className="font-montserrat text-[16px] text-[#1F0812] font-normal leading-[150%]">
                   {left?.detail}
                 </p>
               </div>
@@ -47,7 +47,7 @@ export default function ShopeeVideo({ between, right, left }) {
                 heroUiClassname={'w-full h-full object-cover object-center'}
               />
               <div className="flex flex-col items-center w-full gap-4">
-                <p className="text-[16px] text-[#1F0812] font-normal leading-[150%]">
+                <p className="font-montserrat text-[16px] text-[#1F0812] font-normal leading-[150%]">
                   {right?.detail}
                 </p>
               </div>
