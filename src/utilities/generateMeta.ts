@@ -21,97 +21,51 @@ interface GenerateMetaArgs {
   doc: Partial<Service> | null
   locale?: TypedLocale
   collection?: 'service' 
+
 }
 
 // Default site metadata for different locales
-const defaultMeta = {
-  th: {
-    siteName: 'Polaris Ink ',
-    description: '',    keywords: 'Polaris Ink',
 
-    // blogTitle: 'บทความ', // Blog functionality disabled
-    notFound: 'ไม่พบหน้าที่ต้องการ'
-  },
-  en: {
-    siteName: 'Polaris Ink',
- 
-    keywords: 'Polaris Ink',
-
-    // blogTitle: 'Article', // Blog functionality disabled
-
-    notFound: 'Page Not Found'
-  }
-}
 
 export const generateMeta = async (args: GenerateMetaArgs): Promise<Metadata> => {
   const { doc, locale = 'th', collection = 'service' } = args
   
-  const currentLocale = locale as keyof typeof defaultMeta
-  const localeData = defaultMeta[currentLocale] || defaultMeta.th
+ 
   const serverUrl = getServerSideURL()
   
  
 
   // Get title with proper fallbacks
   const getTitle = () => {
-    // Event doesn't have meta field, use name directly
-    /*
+
+   const text = "Polaris INK"
     if (doc?.meta?.title) {
-      return `${doc.meta.title} | ${localeData.siteName}`
+      return `${doc.meta.title}`
     }
-    */
-    
-    if (doc?.title) {
-      let prefix = localeData.eventTitle // default
-      // if (collection === 'blog') prefix = localeData.blogTitle // Blog disabled
-      if (collection === 'service') prefix = localeData.productTitle
-      
-      return `${doc.title} | ${prefix} | ${localeData.siteName}`
-    }
-    
-    return `${localeData.notFound} | ${localeData.siteName}`
+    return text
   }
   // Get description with fallbacks
   const getDescription = () => {
-    // Event doesn't have meta field
-    /*
+  
+   const text = "Polaris INK"
     if (doc?.meta?.description) {
       return doc.meta.description
     }
-    */
-    
-    // Event doesn't have content field, use default description
-    /*
-    if (doc?.content && typeof doc.content === 'object' && 'root' in doc.content) {
-      try {
-        const contentRoot = doc.content.root as any
-        if (contentRoot?.children) {
-          const firstParagraph = contentRoot.children.find((child: any) => 
-            child.type === 'paragraph' && child.children?.length > 0
-          )
-          if (firstParagraph?.children?.[0]?.text) {
-            const text = firstParagraph.children[0].text
-            return text.length > 160 ? text.substring(0, 157) + '...' : text
-          }
-        }
-      } catch (e) {
-        console.warn('Could not extract description from content:', e)
-      }
-    }
-    */
-    
-    return localeData.description
+    return text
   }
 
   // Get keywords
   const getKeywords = () => {
     // Event doesn't have meta field
     /*
-    if (doc?.meta?.keywords) {
+    
+   
+    */
+   const text = "Polaris INK"
+   if (doc?.meta?.keywords) {
       return doc.meta.keywords
     }
-    */
-    return localeData.keywords
+    return text
   }
 
   // Get canonical URL
@@ -156,8 +110,6 @@ export const generateMeta = async (args: GenerateMetaArgs): Promise<Metadata> =>
       title,
       description,
       url: canonicalUrl,
-      siteName: localeData.siteName,
-      locale: locale === 'th' ? 'th_TH' : 'en_US',
       type: 'website', // Always use website type since blog is disabled
       images: ogImage
         ? [
@@ -173,7 +125,7 @@ export const generateMeta = async (args: GenerateMetaArgs): Promise<Metadata> =>
               url: `${serverUrl}/OpenGraph.png`,
               width: 1200,
               height: 630,
-              alt: localeData.siteName,
+              alt: title,
             },
           ],
     }),    twitter: {
