@@ -26,20 +26,19 @@ interface GenerateMetaArgs {
 // Default site metadata for different locales
 const defaultMeta = {
   th: {
-    siteName: 'Polaris Ink - ชุดเต้นระบำคุณภาพสูง',
-    description: 'ร้านขายชุดเต้นระบำ ชุดประจำชาติ และเครื่องประดับการแสดงคุณภาพสูง สำหรับนักเรียน นักศึกษา และผู้ที่รักการแสดงไทย',    keywords: 'ชุดเต้นระบำ, ชุดประจำชาติ, ชุดไทย, เครื่องประดับการแสดง, ชุดการแสดงไทย, Polaris Ink',
-    eventTitle: 'กิจกรรม',
+    siteName: 'Polaris Ink ',
+    description: '',    keywords: 'Polaris Ink',
+
     // blogTitle: 'บทความ', // Blog functionality disabled
-    productTitle: 'สินค้า',
     notFound: 'ไม่พบหน้าที่ต้องการ'
   },
   en: {
-    siteName: 'Polaris Ink - Premium Thai Dance Costumes',
-    description: 'Premium Thai dance costumes, traditional dresses, and performance accessories for students and Thai cultural performers',
-    keywords: 'Thai dance costume, traditional dress, Thai clothing, performance accessories, cultural costume, Polaris Ink',
-    eventTitle: 'Event',
+    siteName: 'Polaris Ink',
+ 
+    keywords: 'Polaris Ink',
+
     // blogTitle: 'Article', // Blog functionality disabled
-    productTitle: 'Product',
+
     notFound: 'Page Not Found'
   }
 }
