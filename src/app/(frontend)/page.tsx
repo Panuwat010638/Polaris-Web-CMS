@@ -34,6 +34,7 @@ export default async function HomePage() {
 
   return (
     <main className="bg-white overflow-hidden">
+      <h1 className="sr-only">สตูดิโอสร้างสรรค์คอนเทนต์และโฆษณาด้วย Generative AI</h1>
       <HomePageSec01 data={posts} />
       <HomePageSec02 data={posts} />
       <div
