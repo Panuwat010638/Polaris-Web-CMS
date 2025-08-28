@@ -349,10 +349,13 @@ export default function ContactPageForm({ data }) {
                       <option value="" disabled>
                         {'Select a Services'}
                       </option>
-                      <option value="สอบถามผลิตภัณฑ์">{'Account Inquiries'}</option>
-                      <option value="การสั่งซื้อ">{'Product Claims / Order Cancellations'}</option>
-                      <option value="ติดตามคำสั่งซื้อ">{'Feedback / Complaints'}</option>
-                      <option value="การจัดส่ง">{'Others'}</option>
+                      <option value="E-commerce Acceleration">{'E-commerce Acceleration'}</option>
+                      <option value="Architectural Design Concept">{'Architectural Design Concept'}</option>
+                      <option value="Animation">{'Animation'}</option>
+                      <option value="Virtual Try-on">{'Virtual Try-on'}</option>
+                      <option value="Images & Video Generation">{'Images & Video Generation'}</option>
+                      <option value="AI Stage Visuals">{'AI Stage Visuals'}</option>
+                      <option value="AI Mascots & Characters">{'AI Mascots & Characters'}</option>
                     </select>
                   </StaggerItem>
                 </StaggerContainer>
