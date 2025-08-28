@@ -63,7 +63,7 @@ export default function Footer({ data, social }) {
                     <a
                       key={index + data?.ListContact?.length}
                       target="_blank"
-                      href={'mailto:' + item?.url}
+                      href={'mailto:' + item?.label}
                       className={`${item?.status == true ? ' inline' : 'hidden'} w-fit text-[14px] sm:text-[18px] lg:text-[20px] text-black font-normal leading-[100%] pb-[2px] border-b-[1px] border-black`}
                     >
                       {item?.label}
