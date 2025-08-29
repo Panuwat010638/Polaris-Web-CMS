@@ -16,7 +16,7 @@ export async function POST(req) {
     } = body;
 
     const data = await resend.emails.send({
-      from: `${email} ( Contact )  <onboarding@resend.dev>`,
+      from: `${name} <onboarding@resend.dev>`,
       to: process.env.NEXT_PUBLIC_CUSTOMER_EMAIL,
       subject: 'ข้อความใหม่จากเว็บไซต์ - Contact Form Submission',
       html: `

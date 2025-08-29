@@ -77,7 +77,7 @@ export default function ServiceSlugPageSec01({ data, service }) {
               </div>
             </div>
             {/* Header */}
-            <h1 className=" text-[36px] sm:text-[52px] lg:text-[64px] text-black font-medium leading-[111%] whitespace-pre-line uppercase">
+            <b className=" text-[36px] sm:text-[52px] lg:text-[64px] text-black font-medium leading-[111%] whitespace-pre-line uppercase">
               {data?.HeaderTop + '\n'}
               <span className=" text-[36px] sm:text-[52px] lg:text-[64px] text-black font-bold italic leading-[111%] uppercase">
                 {data?.HeaderBottom + ' '}
@@ -88,7 +88,7 @@ export default function ServiceSlugPageSec01({ data, service }) {
                   {data?.HeaderHighlight}
                 </span>
               </span>
-            </h1>
+            </b>
             {/* Detail */}
             <p className="text-[14px] sm:text-[16px] lg:text-[18px] text-black font-normal leading-[180%] lg:whitespace-pre-line">
               {data?.Detail}

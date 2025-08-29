@@ -373,7 +373,7 @@ export default function ContactPageForm({ data }) {
                       font-manrope text-[18px] font-medium leading-[100%] transition-all duration-500
                     ${
                       isFormValid() && !isLoading
-                        ? 'bg-black hover:bg-white border-[#545454] border text-white group-hover:text'
+                        ? 'bg-black hover:bg-white border-[#545454] border text-white hover:text-black group-hover:text'
                         : 'bg-gray-400 cursor-not-allowed text-gray-600'
                     }`}
                   >

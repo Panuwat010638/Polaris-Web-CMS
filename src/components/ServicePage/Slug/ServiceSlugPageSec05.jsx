@@ -69,7 +69,7 @@ export default function ServiceSlugPageSec05({ data }) {
               {/* Back */}
               <Link
                 href={data?.Button?.back}
-                className="flex justify-center items-center w-[136px] h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%]"
+                className="flex justify-center items-center w-[136px] h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal  hover:bg-black text-black hover:text-white transition-all duration-500 leading-[100%]"
               >
                 <svg
                   className="mr-[10px]"
@@ -81,7 +81,7 @@ export default function ServiceSlugPageSec05({ data }) {
                 >
                   <path
                     d="M26.9705 6.9984L26.9705 8.94803L3.73243 8.94745L9.23008 14.4451L7.85101 15.8242L-0.000353439 7.97279L7.84507 0.127373L9.22992 1.51223L3.73822 7.00393L26.9705 6.9984Z"
-                    fill="black"
+                    fill="currentColor"
                   />
                 </svg>
                 Back
@@ -89,7 +89,7 @@ export default function ServiceSlugPageSec05({ data }) {
               {/* Next */}
               <Link
                 href={data?.Button?.next}
-                className="flex justify-center items-center w-[136px] h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal text-[#1F0812] leading-[100%]"
+                className="flex justify-center items-center w-[136px] h-[40px] border-[1px] border-black rounded-full text-[14px] font-normal hover:bg-black text-black hover:text-white transition-all duration-500 leading-[100%]"
               >
                 Next
                 <svg
@@ -102,7 +102,7 @@ export default function ServiceSlugPageSec05({ data }) {
                 >
                   <path
                     d="M0.974853 8.9474L0.974854 6.99777L24.2129 6.99835L18.7152 1.50071L20.0943 0.121645L27.9457 7.97301L20.1002 15.8184L18.7154 14.4336L24.2071 8.94188L0.974853 8.9474Z"
-                    fill="black"
+                    fill="currentColor"
                   />
                 </svg>
               </Link>
