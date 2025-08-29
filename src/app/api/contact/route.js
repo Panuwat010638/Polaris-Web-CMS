@@ -58,7 +58,7 @@ export async function POST(req) {
             </div>
           </div>
           
-          <div style="text-align: center; padding: 20px; color:#000000; font-size: 12px;">
+          <div style="text-align: center; padding: 20px; color:#FFFFFF; font-size: 12px; background-color: #000000;">
             <p>This message was sent automatically from the website contact form</p>
           </div>
         </div>

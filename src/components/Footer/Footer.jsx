@@ -52,7 +52,7 @@ export default function Footer({ data, social }) {
                   {data?.ListContact?.map((item, index) => (
                     <a
                       key={index + 1}
-                      href={'tel:' + item?.url}
+                      href={'tel:' + item?.label}
                       target="_blank"
                       className={`${item?.status == true ? 'inline' : 'hidden'} w-fit text-[14px] sm:text-[18px] lg:text-[20px] text-black font-normal leading-[100%] pb-[2px] border-b-[1px] border-black`}
                     >
